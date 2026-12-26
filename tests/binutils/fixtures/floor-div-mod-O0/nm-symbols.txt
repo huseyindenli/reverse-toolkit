@@ -1,0 +1,15 @@
+                 U __errno_location
+                 U __stack_chk_fail
+                 U ferror
+                 U fflush
+                 U fgets
+0000000000000000 000000000000004f t floor_div_mod
+                 U fprintf
+00000000000000dc 000000000000018c T main
+000000000000004f 000000000000008d t parse_field
+                 U printf
+                 U stderr
+                 U stdin
+                 U stdout
+                 U strlen
+                 U strtoll

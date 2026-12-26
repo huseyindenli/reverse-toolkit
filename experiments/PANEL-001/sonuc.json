@@ -1,0 +1,49 @@
+{
+ "gecerli-grup": 15,
+ "gecersiz-cagri": [],
+ "grup": 15,
+ "karar": "fayda-gosterilmedi",
+ "karsilastirma": {
+  "claude-iki-kez": {
+   "p": 8.797645568847656e-05,
+   "p-holm": 0.00017595291137695312,
+   "yalniz-kontrol": 3,
+   "yalniz-panel": 23
+  },
+  "codex-iki-kez": {
+   "p": 0.01658900337497471,
+   "p-holm": 0.01658900337497471,
+   "yalniz-kontrol": 28,
+   "yalniz-panel": 12
+  }
+ },
+ "kollar": {
+  "claude-iki-kez": {
+   "dogru": 95,
+   "isaretli": 129,
+   "sessiz-yanlis": 16
+  },
+  "codex-iki-kez": {
+   "dogru": 151,
+   "isaretli": 37,
+   "sessiz-yanlis": 52
+  },
+  "panel": {
+   "dogru": 121,
+   "isaretli": 83,
+   "sessiz-yanlis": 36
+  },
+  "panel-ikinci-esleme": {
+   "dogru": 106,
+   "isaretli": 109,
+   "sessiz-yanlis": 25
+  }
+ },
+ "soru": 240,
+ "tek-cevap-yanlis": {
+  "claude-a": 46,
+  "claude-b": 33,
+  "codex-a": 66,
+  "codex-b": 75
+ }
+}

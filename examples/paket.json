@@ -1,0 +1,203 @@
+{
+  "format": "reverse-review-package/1",
+  "header": {
+    "id": "RAPOR-ORNEK",
+    "source-kind": "human",
+    "source-id": "ornek-yazar",
+    "review-mode": "manual",
+    "scope": "kılavuz örneği",
+    "assumptions": null,
+    "title": "Örnek inceleme (kurgusal veriler)"
+  },
+  "claims": [
+    {
+      "id": "I1",
+      "source-kind": "human",
+      "source-id": "ornek-yazar",
+      "review-mode": "manual",
+      "scope": "kılavuz örneği",
+      "assumptions": null,
+      "statement": "Ayrıştırıcı boş girdiyi reddeder.",
+      "evidence-ids": [
+        "K1"
+      ]
+    },
+    {
+      "id": "I2",
+      "source-kind": "human",
+      "source-id": "ornek-yazar",
+      "review-mode": "manual",
+      "scope": "kılavuz örneği",
+      "assumptions": null,
+      "statement": "Ayrıştırıcı 1 GiB girdiyi kabul eder.",
+      "evidence-ids": [
+        "K2"
+      ]
+    },
+    {
+      "id": "I3",
+      "source-kind": "human",
+      "source-id": "ornek-yazar",
+      "review-mode": "manual",
+      "scope": "kılavuz örneği",
+      "assumptions": null,
+      "statement": "Dosyanın ilk dört baytı 7F 45 4C 46'dır.",
+      "evidence-ids": [
+        "K3"
+      ]
+    },
+    {
+      "id": "I4",
+      "source-kind": "human",
+      "source-id": "ornek-yazar",
+      "review-mode": "manual",
+      "scope": "kılavuz örneği",
+      "assumptions": null,
+      "statement": "Bu işlev bir sağlama toplamı hesaplar.",
+      "evidence-ids": [
+        "K4"
+      ]
+    },
+    {
+      "id": "I5",
+      "source-kind": "human",
+      "source-id": "ornek-yazar",
+      "review-mode": "manual",
+      "scope": "kılavuz örneği",
+      "assumptions": null,
+      "statement": "Büyük girdi testi henüz çalıştırılmadı.",
+      "evidence-ids": [
+        "K5"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "K1",
+      "source-kind": "tool",
+      "source-id": "ornek-kosucu",
+      "review-mode": "manual",
+      "scope": "kılavuz örneği",
+      "assumptions": null,
+      "claim-id": "I1",
+      "kind": "test",
+      "execution": "ran",
+      "verdict": "supported",
+      "detail": "1 test geçti",
+      "artifact-refs": [],
+      "test-id": "T1",
+      "verification-run-id": "KOSUM-1",
+      "proof-model": null,
+      "proof-check-kind": null,
+      "assessment-stance": null
+    },
+    {
+      "id": "K2",
+      "source-kind": "tool",
+      "source-id": "ornek-kosucu",
+      "review-mode": "manual",
+      "scope": "kılavuz örneği",
+      "assumptions": null,
+      "claim-id": "I2",
+      "kind": "test",
+      "execution": "ran",
+      "verdict": "contradicted",
+      "detail": "sınır aşımı hatası",
+      "artifact-refs": [],
+      "test-id": "T2",
+      "verification-run-id": "KOSUM-2",
+      "proof-model": null,
+      "proof-check-kind": null,
+      "assessment-stance": null
+    },
+    {
+      "id": "K3",
+      "source-kind": "tool",
+      "source-id": "ornek-kosucu",
+      "review-mode": "manual",
+      "scope": "kılavuz örneği",
+      "assumptions": null,
+      "claim-id": "I3",
+      "kind": "observation",
+      "execution": "ran",
+      "verdict": "supported",
+      "detail": "xxd çıktısının ilk satırı",
+      "artifact-refs": [
+        "ornek/xxd.txt"
+      ],
+      "test-id": null,
+      "verification-run-id": null,
+      "proof-model": null,
+      "proof-check-kind": null,
+      "assessment-stance": null
+    },
+    {
+      "id": "K4",
+      "source-kind": "model",
+      "source-id": "ornek-model",
+      "review-mode": "manual",
+      "scope": "kılavuz örneği",
+      "assumptions": null,
+      "claim-id": "I4",
+      "kind": "model-assessment",
+      "execution": "ran",
+      "verdict": "unresolved",
+      "detail": "Modelin görüşü; teknik kanıt değildir.",
+      "artifact-refs": [],
+      "test-id": null,
+      "verification-run-id": null,
+      "proof-model": null,
+      "proof-check-kind": null,
+      "assessment-stance": "supports"
+    },
+    {
+      "id": "K5",
+      "source-kind": "tool",
+      "source-id": "ornek-kosucu",
+      "review-mode": "manual",
+      "scope": "kılavuz örneği",
+      "assumptions": null,
+      "claim-id": "I5",
+      "kind": "test",
+      "execution": "not-run",
+      "verdict": "unresolved",
+      "detail": "çalıştırılmadı",
+      "artifact-refs": [],
+      "test-id": "T5",
+      "verification-run-id": null,
+      "proof-model": null,
+      "proof-check-kind": null,
+      "assessment-stance": null
+    }
+  ],
+  "runs": [
+    {
+      "run-id": "KOSUM-1",
+      "exact-commit": "0000000000000000000000000000000000000001",
+      "sbcl-version": "2.6.3",
+      "platform": "x86-64-linux",
+      "profile": "correctness",
+      "fasl-cache-directory": "build/fasl/",
+      "seed": null,
+      "input-version": "v1",
+      "configuration-id": "ornek",
+      "metrics": null,
+      "exit-code": 0,
+      "failure-code": null
+    },
+    {
+      "run-id": "KOSUM-2",
+      "exact-commit": "0000000000000000000000000000000000000001",
+      "sbcl-version": "2.6.3",
+      "platform": "x86-64-linux",
+      "profile": "correctness",
+      "fasl-cache-directory": "build/fasl/",
+      "seed": null,
+      "input-version": "v1",
+      "configuration-id": "ornek",
+      "metrics": null,
+      "exit-code": 1,
+      "failure-code": "tests-failed"
+    }
+  ]
+}

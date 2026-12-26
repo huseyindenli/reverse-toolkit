@@ -1,0 +1,15 @@
+0000000000000000 r .LC0
+0000000000000000 r .LC1
+                 U __errno_location
+                 U __fprintf_chk
+                 U __printf_chk
+                 U __stack_chk_fail
+                 U ferror
+                 U fflush
+                 U fgets
+0000000000000000 00000000000001aa T main
+                 U stderr
+                 U stdin
+                 U stdout
+                 U strlen
+                 U strtoll

@@ -1,0 +1,17 @@
+
+Symbol table '.symtab' contains 14 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS shapes.c
+     2: 0000000000000000     0 SECTION LOCAL  DEFAULT    1 .text
+     3: 0000000000000000    53 FUNC    LOCAL  DEFAULT    1 add_weights
+     4: 0000000000000040     8 FUNC    LOCAL  DEFAULT    1 twice
+     5: 0000000000000000     0 SECTION LOCAL  DEFAULT    5 .text.unlikely
+     6: 0000000000000000     0 SECTION LOCAL  DEFAULT    6 .rodata
+     7: 0000000000000000     3 FUNC    LOCAL  DEFAULT    5 shapes_dispatch.cold
+     8: 0000000000000000    16 OBJECT  GLOBAL DEFAULT    3 shapes_weights
+     9: 0000000000000050    31 FUNC    GLOBAL DEFAULT    1 shapes_apply
+    10: 0000000000000000    16 OBJECT  GLOBAL DEFAULT    8 shapes_table
+    11: 0000000000000070   145 FUNC    GLOBAL DEFAULT    1 shapes_dispatch
+    12: 0000000000000020    15 OBJECT  GLOBAL DEFAULT    6 shapes_name
+    13: 0000000000000000     4 OBJECT  GLOBAL DEFAULT    4 shapes_counter

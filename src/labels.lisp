@@ -1,0 +1,70 @@
+;;;; src/labels.lisp — 160 tuple için toplam gösterim etiketi türetme.
+
+(in-package #:reverse)
+
+(defun invalid-label-tuple (dimension reasons)
+  (error 'invalid-display-label-tuple
+         :dimension dimension
+         :reasons (fresh-vector reasons)))
+
+(defun derive-display-label (kind-state execution-state verdict-state context-state)
+  "Contract §5'in toplam ve fallback'siz eşlemesini uygular."
+  ;; Enum dışı boyutlarda ilk kusur: kind → execution → verdict → context.
+  (dolist (entry `((:kind-state ,kind-state ,+kind-states+)
+                   (:execution-state ,execution-state ,+execution-states+)
+                   (:verdict-state ,verdict-state ,+verdict-states+)
+                   (:context-state ,context-state ,+context-states+)))
+    (unless (member-eq-p (second entry) (third entry))
+      (invalid-label-tuple (first entry) '(:enum-value-invalid))))
+  ;; Predicate'lerin tamamı contract sırasıyla değerlendirilir.
+  (let ((reasons '()))
+    (flet ((reason (predicate code)
+             (when predicate (setf reasons (append reasons (list code))))))
+      (reason (eq context-state :missing-scope) :scope-missing)
+      (reason (eq context-state :missing-assumptions) :assumptions-missing)
+      (reason (and (eq execution-state :not-run)
+                   (member-eq-p verdict-state '(:supported :contradicted)))
+              :not-run-with-verdict)
+      (reason (and (eq kind-state :model-assessment)
+                   (member-eq-p verdict-state '(:supported :contradicted)))
+              :untrusted-model-verdict)
+      (reason (and (eq kind-state :proof) (eq verdict-state :supported)
+                   (not (eq context-state :complete-with-assumptions)))
+              :proof-context-incomplete)
+      (reason (and (eq kind-state :claim-only) (eq execution-state :ran))
+              :claim-only-ran)
+      (reason (and (eq kind-state :claim-only)
+                   (not (eq verdict-state :unresolved)))
+              :claim-only-verdict))
+    (when reasons
+      (invalid-label-tuple :not-applicable reasons))
+    ;; Reason yoksa sekiz satır birbirini dışlar. CASE default'u fallback
+    ;; değildir: bu ERROR yalnız iç invariant ihlalini görünür kılar.
+    (cond
+      ((and (eq kind-state :claim-only) (eq execution-state :not-run)
+            (eq verdict-state :unresolved))
+       :hypothesis)
+      ((and (eq kind-state :model-assessment) (eq execution-state :ran)
+            (member-eq-p verdict-state '(:unresolved :inconclusive)))
+       :hypothesis)
+      ((and (not (eq kind-state :claim-only)) (eq execution-state :not-run)
+            (member-eq-p verdict-state '(:unresolved :inconclusive)))
+       :not-run)
+      ((and (member-eq-p kind-state '(:observation :test :proof))
+            (eq execution-state :ran) (eq verdict-state :contradicted))
+       :contradicted)
+      ((and (member-eq-p kind-state '(:observation :test :proof))
+            (eq execution-state :ran)
+            (member-eq-p verdict-state '(:unresolved :inconclusive)))
+       :inconclusive)
+      ((and (eq kind-state :observation) (eq execution-state :ran)
+            (eq verdict-state :supported))
+       :observed)
+      ((and (eq kind-state :test) (eq execution-state :ran)
+            (eq verdict-state :supported))
+       :tested)
+      ((and (eq kind-state :proof) (eq execution-state :ran)
+            (eq verdict-state :supported)
+            (eq context-state :complete-with-assumptions))
+       :proved)
+      (t (error "Contract §5 iç invariantı: etiket satırı bulunamadı.")))))

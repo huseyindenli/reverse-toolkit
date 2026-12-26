@@ -1,0 +1,118 @@
+
+floor-div-mod-O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.startup:
+
+0000000000000000 <main>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	41 57                	push   %r15
+   6:	41 56                	push   %r14
+   8:	41 55                	push   %r13
+   a:	41 54                	push   %r12
+   c:	45 31 e4             	xor    %r12d,%r12d
+   f:	55                   	push   %rbp
+  10:	53                   	push   %rbx
+  11:	48 83 ec 68          	sub    $0x68,%rsp
+  15:	64 48 8b 04 25 28 00 00 00 	mov    %fs:0x28,%rax
+  1e:	48 89 44 24 58       	mov    %rax,0x58(%rsp)
+  23:	31 c0                	xor    %eax,%eax
+  25:	48 8d 6c 24 10       	lea    0x10(%rsp),%rbp
+  2a:	4c 8d 6c 24 08       	lea    0x8(%rsp),%r13
+  2f:	e9 a8 00 00 00       	jmp    dc <main+0xdc>
+  34:	0f 1f 40 00          	nopl   0x0(%rax)
+  38:	48 8b 54 24 08       	mov    0x8(%rsp),%rdx
+  3d:	48 39 ea             	cmp    %rbp,%rdx
+  40:	0f 84 f7 00 00 00    	je     13d <main+0x13d>
+  46:	b8 00 00 00 80       	mov    $0x80000000,%eax
+  4b:	b9 ff ff ff ff       	mov    $0xffffffff,%ecx
+  50:	48 01 d8             	add    %rbx,%rax
+  53:	48 39 c1             	cmp    %rax,%rcx
+  56:	0f 82 e1 00 00 00    	jb     13d <main+0x13d>
+  5c:	80 3a 20             	cmpb   $0x20,(%rdx)
+  5f:	0f 85 d8 00 00 00    	jne    13d <main+0x13d>
+  65:	4c 8d 7a 01          	lea    0x1(%rdx),%r15
+  69:	4c 89 ee             	mov    %r13,%rsi
+  6c:	ba 0a 00 00 00       	mov    $0xa,%edx
+  71:	4c 89 ff             	mov    %r15,%rdi
+  74:	e8 00 00 00 00       	call   79 <main+0x79>
+  79:	48 89 c6             	mov    %rax,%rsi
+  7c:	41 8b 06             	mov    (%r14),%eax
+  7f:	85 c0                	test   %eax,%eax
+  81:	0f 85 b6 00 00 00    	jne    13d <main+0x13d>
+  87:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+  8c:	49 39 c7             	cmp    %rax,%r15
+  8f:	0f 84 a8 00 00 00    	je     13d <main+0x13d>
+  95:	48 8d 56 ff          	lea    -0x1(%rsi),%rdx
+  99:	48 81 fa fe ff ff 7f 	cmp    $0x7ffffffe,%rdx
+  a0:	0f 87 97 00 00 00    	ja     13d <main+0x13d>
+  a6:	80 38 0a             	cmpb   $0xa,(%rax)
+  a9:	0f 85 8e 00 00 00    	jne    13d <main+0x13d>
+  af:	89 d8                	mov    %ebx,%eax
+  b1:	99                   	cltd
+  b2:	f7 fe                	idiv   %esi
+  b4:	89 d1                	mov    %edx,%ecx
+  b6:	85 d2                	test   %edx,%edx
+  b8:	79 05                	jns    bf <main+0xbf>
+  ba:	83 e8 01             	sub    $0x1,%eax
+  bd:	01 f1                	add    %esi,%ecx
+  bf:	89 c2                	mov    %eax,%edx
+  c1:	48 8d 35 00 00 00 00 	lea    0x0(%rip),%rsi        # c8 <main+0xc8>
+  c8:	31 c0                	xor    %eax,%eax
+  ca:	bf 02 00 00 00       	mov    $0x2,%edi
+  cf:	e8 00 00 00 00       	call   d4 <main+0xd4>
+  d4:	85 c0                	test   %eax,%eax
+  d6:	0f 88 c2 00 00 00    	js     19e <main+0x19e>
+  dc:	48 8b 15 00 00 00 00 	mov    0x0(%rip),%rdx        # e3 <main+0xe3>
+  e3:	be 40 00 00 00       	mov    $0x40,%esi
+  e8:	48 89 ef             	mov    %rbp,%rdi
+  eb:	e8 00 00 00 00       	call   f0 <main+0xf0>
+  f0:	48 85 c0             	test   %rax,%rax
+  f3:	0f 84 85 00 00 00    	je     17e <main+0x17e>
+  f9:	48 89 ef             	mov    %rbp,%rdi
+  fc:	49 83 c4 01          	add    $0x1,%r12
+ 100:	e8 00 00 00 00       	call   105 <main+0x105>
+ 105:	48 85 c0             	test   %rax,%rax
+ 108:	74 33                	je     13d <main+0x13d>
+ 10a:	80 7c 04 0f 0a       	cmpb   $0xa,0xf(%rsp,%rax,1)
+ 10f:	75 2c                	jne    13d <main+0x13d>
+ 111:	e8 00 00 00 00       	call   116 <main+0x116>
+ 116:	ba 0a 00 00 00       	mov    $0xa,%edx
+ 11b:	4c 89 ee             	mov    %r13,%rsi
+ 11e:	48 89 ef             	mov    %rbp,%rdi
+ 121:	c7 00 00 00 00 00    	movl   $0x0,(%rax)
+ 127:	49 89 c6             	mov    %rax,%r14
+ 12a:	e8 00 00 00 00       	call   12f <main+0x12f>
+ 12f:	41 8b 16             	mov    (%r14),%edx
+ 132:	48 89 c3             	mov    %rax,%rbx
+ 135:	85 d2                	test   %edx,%edx
+ 137:	0f 84 fb fe ff ff    	je     38 <main+0x38>
+ 13d:	48 8b 3d 00 00 00 00 	mov    0x0(%rip),%rdi        # 144 <main+0x144>
+ 144:	4c 89 e1             	mov    %r12,%rcx
+ 147:	be 02 00 00 00       	mov    $0x2,%esi
+ 14c:	31 c0                	xor    %eax,%eax
+ 14e:	48 8d 15 00 00 00 00 	lea    0x0(%rip),%rdx        # 155 <main+0x155>
+ 155:	e8 00 00 00 00       	call   15a <main+0x15a>
+ 15a:	b8 02 00 00 00       	mov    $0x2,%eax
+ 15f:	48 8b 54 24 58       	mov    0x58(%rsp),%rdx
+ 164:	64 48 2b 14 25 28 00 00 00 	sub    %fs:0x28,%rdx
+ 16d:	75 36                	jne    1a5 <main+0x1a5>
+ 16f:	48 83 c4 68          	add    $0x68,%rsp
+ 173:	5b                   	pop    %rbx
+ 174:	5d                   	pop    %rbp
+ 175:	41 5c                	pop    %r12
+ 177:	41 5d                	pop    %r13
+ 179:	41 5e                	pop    %r14
+ 17b:	41 5f                	pop    %r15
+ 17d:	c3                   	ret
+ 17e:	48 8b 3d 00 00 00 00 	mov    0x0(%rip),%rdi        # 185 <main+0x185>
+ 185:	e8 00 00 00 00       	call   18a <main+0x18a>
+ 18a:	85 c0                	test   %eax,%eax
+ 18c:	75 10                	jne    19e <main+0x19e>
+ 18e:	48 8b 3d 00 00 00 00 	mov    0x0(%rip),%rdi        # 195 <main+0x195>
+ 195:	e8 00 00 00 00       	call   19a <main+0x19a>
+ 19a:	85 c0                	test   %eax,%eax
+ 19c:	74 c1                	je     15f <main+0x15f>
+ 19e:	b8 03 00 00 00       	mov    $0x3,%eax
+ 1a3:	eb ba                	jmp    15f <main+0x15f>
+ 1a5:	e8 00 00 00 00       	call   1aa <main+0x1aa>

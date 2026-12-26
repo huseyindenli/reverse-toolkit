@@ -1,0 +1,1276 @@
+
+;;;; component: "<unknown>"
+
+
+IR1 block 0 start c1
+predecessors cNIL
+
+start stack:
+  1>     bind lambda (SB-C::TL-XEP
+                      (LAMBDA ()
+                        :IN
+                        "/home/reverseusr/reverse-owner-sbcl-trace-ir-s1-r3/fixture.lisp")) (#:G0) :KIND (SB-C::EXTERNAL)
+  2>  3: lambda (LAMBDA ()
+                  :IN
+                  "/home/reverseusr/reverse-owner-sbcl-trace-ir-s1-r3/fixture.lisp") ()
+  4>     tail local combination {(LAMBDA ()
+                                   IN
+                                   /home/reverseusr/reverse-owner-sbcl-trace-ir-s1-r3/fixture.lisp) v3 } {derived (VALUES
+                                                                                                                   PACKAGE
+                                                                                                                   &OPTIONAL)}
+end stack:
+successors c5
+
+IR1 block 1 start c5
+predecessors c1 cNIL
+
+start stack:
+  5>     bind lambda (LAMBDA ()
+                       :IN
+                       "/home/reverseusr/reverse-owner-sbcl-trace-ir-s1-r3/fixture.lisp") ()
+  6>  7: SB-INT:FIND-UNDELETED-PACKAGE-OR-LOSE {GLOBAL-FUNCTION}
+  8>  9: '"COMMON-LISP-USER"
+ 10> 11: known combination {FIND-UNDELETED-PACKAGE-OR-LOSE v7 } v9 {derived (VALUES
+                                                                             PACKAGE
+                                                                             &OPTIONAL)}
+ 12> 13: set *PACKAGE* {SPECIAL} v11
+ 14> 15: delay v13
+ 16>     return v15 lambda (LAMBDA ()
+                             :IN
+                             "/home/reverseusr/reverse-owner-sbcl-trace-ir-s1-r3/fixture.lisp") ()
+end stack:
+successors cNIL
+
+
+;;;; IR2 component: "<unknown>"
+
+entries:
+    L1: (LAMBDA ()
+          :IN
+          "/home/reverseusr/reverse-owner-sbcl-trace-ir-s1-r3/fixture.lisp")
+
+
+TNs: 12 local, 7 temps, 2 constant, 2 env, 1 comp, 1 global.
+Wired: 16, Unused: 1. 2 blocks, 5 global conflicts.
+
+IR1 block 4
+
+    IR2 block A
+
+IR1 block 0 start c1
+
+    IR2 block B(#1) start c1
+    0: XEP-ALLOCATE-FRAME {#<SB-ASSEM:LABEL 1>}
+    1: VERIFY-ARG-COUNT t1[RCX(a)] :NORMAL {NIL 0}
+    2: XEP-SETUP-SP
+    3: NOTE-ENVIRONMENT-START {#<SB-ASSEM:LABEL 2>}
+
+IR1 block 1 start c5
+
+    IR2 block C(#0) start c5
+    0: CURRENT-BINDING-POINTER => t2[S2] :COMPONENT<t3[RAX(d)] :LOAD
+    1: NOTE-ENVIRONMENT-START {#<SB-ASSEM:LABEL 3>}
+    2: ALLOCATE-FULL-CALL-FRAME {1} => t4[RSP(a)] :NORMAL
+    3: MOVE-ARG '"COMMON-LISP-USER"!5[Const4] :CONSTANT>t6[RDX(d)] :LOAD
+                t4[RSP(a)] :NORMAL
+                => t7[RDX(d)] :NORMAL
+    4: CALL-NAMED t4[RSP(a)] :NORMAL t7[RDX(d)] :NORMAL
+                  {(#<SB-C:TN t7[RDX(d)] :NORMAL>) 1 SB-INT:FIND-UNDELETED-PACKAGE-OR-LOSE 1 NIL}
+                  => t8[RDX(d)] :NORMAL
+    5: SET '*PACKAGE*!9[Immed] :CONSTANT t10[RDX(d)] :NORMAL
+    6: RETURN-SINGLE t11[S1] :ENVIRONMENT t12[S0] :ENVIRONMENT
+                     t8[RDX(d)] :NORMAL
+
+
+IR1 block 1
+
+    IR2 block D
+
+
+
+assembly code for #<SB-C:COMPONENT :NAME "<unknown>" {12011C3463}>
+
+in the REGULAR section:
+
+        .align  4
+L4:
+
+VOP XEP-ALLOCATE-FRAME {#<SB-ASSEM:LABEL 1>} 
+        .align  4
+L1:
+        SIMPLE-FUN-HEADER-WORD
+        .SKIP   8
+        POP     PTR [RBP+8]
+
+VOP VERIFY-ARG-COUNT t1[RCX(a)] :NORMAL {NIL 0} 
+L5:
+in the ELSEWHERE section:
+L6:
+        BREAK
+L7:
+        BYTE    15
+in the REGULAR section:
+        TEST    6, #<TN t1[RCX(a)] :NORMAL>, #<TN t1[RCX(a)] :NORMAL>
+        JMP     NE, L6
+
+VOP XEP-SETUP-SP 
+        LEA     0, #<TN t13[RSP(u)] :NORMAL>, PTR [RBP-8]
+
+VOP NOTE-ENVIRONMENT-START {#<SB-ASSEM:LABEL 2>} 
+L2:
+
+L8:
+
+VOP CURRENT-BINDING-POINTER => t2[S2] :COMPONENT<t3[RAX(d)] :LOAD 
+        MOV     0, #<TN t3[RAX(d)] :LOAD>, PTR [R13+16]
+        MOV     0, #<TN t2[S2] :COMPONENT>, #<TN t3[RAX(d)] :LOAD>
+
+VOP NOTE-ENVIRONMENT-START {#<SB-ASSEM:LABEL 3>} 
+L3:
+
+VOP ALLOCATE-FULL-CALL-FRAME {1} => t4[RSP(a)] :NORMAL 
+        SUB     0, #<TN t13[RSP(u)] :NORMAL>, 16
+
+VOP MOVE-ARG '"COMMON-LISP-USER"!5[Const4] :CONSTANT>t6[RDX(d)] :LOAD
+             t4[RSP(a)] :NORMAL
+             => t7[RDX(d)] :NORMAL 
+        MOV     0, #<TN t6[RDX(d)] :LOAD>, #<TN '"COMMON-LISP-USER"!5[Const4] :CONSTANT>
+
+VOP CALL-NAMED t4[RSP(a)] :NORMAL t7[RDX(d)] :NORMAL
+               {(#<SB-C:TN t7[RDX(d)] :NORMAL>) 1 SB-INT:FIND-UNDELETED-PACKAGE-OR-LOSE 1 NIL}
+               => t8[RDX(d)] :NORMAL 
+        MOV     0, #<TN t14[RCX(u)] :NORMAL>, 2
+        MOV     7, PTR [RSP+0], #<TN t15[RBP(u)] :NORMAL>
+        MOV     0, #<TN t15[RBP(u)] :NORMAL>, #<TN t4[RSP(a)] :NORMAL>
+L9:
+L10:
+        MOV     0, #<TN t16[RAX(u)] :NORMAL>, PTR [R12+41]
+        CALL    PTR [RAX+#S(FIXUP
+                            :NAME FIND-UNDELETED-PACKAGE-OR-LOSE
+                            :FLAVOR LINKAGE-CELL
+                            :OFFSET 0)]
+L11:
+
+VOP SET '*PACKAGE*!9[Immed] :CONSTANT t10[RDX(d)] :NORMAL 
+        LEA     0, #<TN t17[RDI(u)] :NORMAL>, PTR [R13+#S(FIXUP
+                                                          :NAME *PACKAGE*
+                                                          :FLAVOR SYMBOL-TLS-INDEX
+                                                          :OFFSET 0)]
+        CMP     7, PTR [RDI+0], 18446744073709551615
+        JMP     NE, L12
+        MOV     0, #<TN t17[RDI(u)] :NORMAL>, #S(FIXUP
+                                                 :NAME *PACKAGE*
+                                                 :FLAVOR IMMOBILE-SYMBOL
+                                                 :OFFSET 1)
+L12:
+        MOV     7, PTR [RDI+0], #<TN t10[RDX(d)] :NORMAL>
+
+VOP RETURN-SINGLE t11[S1] :ENVIRONMENT t12[S0] :ENVIRONMENT t8[RDX(d)] :NORMAL 
+        LEAVE
+        CLC
+        RET
+
+Assembler input:
+# L13:  (notused)
+    .LISPWORD 1 # data start
+    .ALIGN 4, 0
+## XEP-ALLOCATE-FRAME
+# L4:  (notused)
+    .ALIGN 4, 0 # basic block
+# L1:  (notused)
+    SIMPLE-FUN-HEADER-WORD  # 
+    .SKIP 8
+    POP PTR [RBP+8]
+## VERIFY-ARG-COUNT
+# L5:  (notused)
+    TEST (DWORD), #<TN t1[RCX(a)] :NORMAL>, #<TN t1[RCX(a)] :NORMAL> # 
+    JMP NE, L6
+## XEP-SETUP-SP
+    LEA #<TN t13[RSP(u)] :NORMAL>, PTR [RBP-8]
+## NOTE-ENVIRONMENT-START
+# L2: L8:  (notused)
+    MOV #<TN t3[RAX(d)] :LOAD>, PTR [R13+16] # basic block
+## CURRENT-BINDING-POINTER
+    MOV #<TN t2[S2] :COMPONENT>, #<TN t3[RAX(d)] :LOAD>
+## NOTE-ENVIRONMENT-START
+# L3:  (notused)
+    SUB #<TN t13[RSP(u)] :NORMAL>, 16 # 
+## MOVE-ARG
+    MOV #<TN t6[RDX(d)] :LOAD>, #<TN '"COMMON-LISP-USER"!5[Const4] :CONSTANT>
+## CALL-NAMED
+    MOV #<TN t14[RCX(u)] :NORMAL>, 2
+    MOV (QWORD), PTR [RSP+0], #<TN t15[RBP(u)] :NORMAL>
+    MOV #<TN t15[RBP(u)] :NORMAL>, #<TN t4[RSP(a)] :NORMAL>
+# L9: L10:  (notused)
+    MOV #<TN t16[RAX(u)] :NORMAL>, PTR [R12+41] # 
+    CALL PTR [RAX+#S(FIXUP :NAME FIND-UNDELETED-PACKAGE-OR-LOSE :FLAVOR LINKAGE-CELL :OFFSET 0)]
+# L11:  (notused)
+    LEA #<TN t17[RDI(u)] :NORMAL>, PTR [R13+#S(FIXUP :NAME *PACKAGE* :FLAVOR SYMBOL-TLS-INDEX :OFFSET 0)] # 
+## SET
+    CMP (QWORD), PTR [RDI+0], 18446744073709551615
+    JMP NE, L12
+    MOV #<TN t17[RDI(u)] :NORMAL>, #S(FIXUP :NAME *PACKAGE* :FLAVOR IMMOBILE-SYMBOL :OFFSET 1)
+L12: 
+    MOV (QWORD), PTR [RDI+0], #<TN t10[RDX(d)] :NORMAL> # 
+## RETURN-SINGLE
+    LEAVE 
+    CLC 
+    RET 
+## VERIFY-ARG-COUNT
+L14: L15: L6: 
+    BREAK  # elsewhere start, environment elsewhere start, 
+# L7:  (notused)
+    BYTE 15 # 
+# L16: L17:  (notused)
+    .ALIGN 2 # environment elsewhere start, 
+    .SKIP 8
+    .ALIGN 4
+# Unused labels:
+(L13 L4 L1 L5 L8 L2 L3 L10 L9 L11 L15 L14 L7 L17 L16)
+# end of input
+
+Disassembly of code for #<SB-C:COMPONENT :NAME "<unknown>" {12011C3463}>
+
+; Size: 79 bytes. Origin: #x0
+; 00:       8F4508           POP QWORD PTR [RBP+8]
+; 03:       85C9             TEST ECX, ECX
+; 05:       7546             JNE L1
+; 07:       488D65F8         LEA RSP, [RBP-8]
+; 0B:       498B4510         MOV RAX, [R13+16]                ; thread.binding-stack-pointer
+; 0F:       488945F8         MOV [RBP-8], RAX
+; 13:       4883EC10         SUB RSP, 16
+; 17:       488B15B2FFFFFF   MOV RDX, [RIP-78]
+; 1E:       B902000000       MOV ECX, 2
+; 23:       48892C24         MOV [RSP], RBP
+; 27:       488BEC           MOV RBP, RSP
+; 2A:       498B442429       MOV RAX, [R12+41]                ; LISP-LINKAGE-TABLE
+; 2F:       FF9000000000     CALL [RAX]                       ; 0
+; 35:       498DBD00000000   LEA RDI, [R13]                   ; thread.no-tls-value-marker
+; 3C:       48833FFF         CMP QWORD PTR [RDI], -1
+; 40:       7505             JNE L0
+; 42:       BF01000000       MOV EDI, 1
+; 47: L0:   488917           MOV [RDI], RDX
+; 4A:       C9               LEAVE
+; 4B:       F8               CLC
+; 4C:       C3               RET
+; 4D: L1:   CC0F             INT3 15                          ; Invalid argument count trap
+
+;;;; component: "DEFUN REVERSE-TRACE-S1-MOD32"
+
+
+IR1 block 0 start c1
+predecessors cNIL
+
+start stack:
+  1>     bind lambda (SB-C::XEP REVERSE-TRACE-S1-MOD32) (#:G4
+                                                         #:G5) :KIND (SB-C::EXTERNAL)
+  2>  3: lambda REVERSE-TRACE-S1-MOD32 (X)
+  4>  5: #:G5
+  6>  7: lambda (LET (#:G6)) (#:G6)
+  8>     local combination {(LET (G6)) v7 } v5 {derived *}
+  9>     bind lambda (LET (#:G6)) (#:G6) :KIND (LET)
+ 10> 11: SB-INT:FIXNUMP {GLOBAL-FUNCTION}
+ 12> 13: #:G6
+ 14> 15: known combination {FIXNUMP v11 } v13 {derived (VALUES BOOLEAN
+                                                               &OPTIONAL)}
+ 16>     if v15 c17 c18
+end stack:
+successors c18 c17
+
+IR1 block 1 start c17
+predecessors c1
+
+start stack:
+ 17> 19: lambda (LET (#:G7)) (#:G7)
+ 20> 21: #:G6
+ 22>     local combination {(LET (G7)) v19 } v21 {derived *}
+ 23>     bind lambda (LET (#:G7)) (#:G7) :KIND (LET)
+ 24> 25: #:G7
+ 26> 27: cast v25 -[#<SB-KERNEL:NUMERIC-UNION-TYPE FIXNUM> -> #<SB-KERNEL:NUMERIC-UNION-TYPE FIXNUM>]
+ 28>     tail local combination {REVERSE-TRACE-S1-MOD32 v3 } v27 {derived (VALUES
+                                                                           (UNSIGNED-BYTE
+                                                                            5)
+                                                                           &OPTIONAL)}
+end stack:
+successors c29
+
+IR1 block 3 start c29
+predecessors c17 cNIL
+
+start stack:
+ 29>     bind lambda REVERSE-TRACE-S1-MOD32 (X)
+ 30>     entry NIL
+ 31>     enclose optional-dispatch (LAMBDA (&OPTIONAL G0 KEEPER1 &REST IGNORE)
+                                     IN
+                                     REVERSE-TRACE-S1-MOD32) (#:G0 #:KEEPER1
+                                                              #:IGNORE)
+ 32> 33: lambda (SB-C::&OPTIONAL-PROCESSOR
+                 (LAMBDA (&OPTIONAL #:G0 #:KEEPER1 &REST #:IGNORE)
+                   :IN
+                   REVERSE-TRACE-S1-MOD32)) (#:G0 #:KEEPER1)
+ 34> 35: LOGAND {GLOBAL-FUNCTION}
+ 36> 37: X
+ 38> 39: '31
+ 40> 41: known combination {LOGAND v35 } v37 v39 {derived (VALUES
+                                                           (UNSIGNED-BYTE 5)
+                                                           &OPTIONAL)}
+ 42>     local combination {(&OPTIONAL-PROCESSOR
+                             (LAMBDA (&OPTIONAL G0 KEEPER1 &REST IGNORE)
+                               IN
+                               REVERSE-TRACE-S1-MOD32)) v33 } <none> v41 {derived *}
+ 43>     bind lambda (SB-C::&OPTIONAL-PROCESSOR
+                      (LAMBDA (&OPTIONAL #:G0 #:KEEPER1 &REST #:IGNORE)
+                        :IN
+                        REVERSE-TRACE-S1-MOD32)) (#:G0 #:KEEPER1) :KIND (LET)
+ 44> 45: lambda (LAMBDA (&OPTIONAL #:G0 #:KEEPER1 &REST #:IGNORE)
+                  :IN
+                  REVERSE-TRACE-S1-MOD32) (#:G0 #:KEEPER1 #:IGNORE)
+ 46> 47: #:KEEPER1
+ 48>     local combination {(LAMBDA (&OPTIONAL G0 KEEPER1 &REST IGNORE)
+                              IN
+                              REVERSE-TRACE-S1-MOD32) v45 } <none> v47 <none> {derived *}
+ 49>     bind lambda (LAMBDA (&OPTIONAL #:G0 #:KEEPER1 &REST #:IGNORE)
+                       :IN
+                       REVERSE-TRACE-S1-MOD32) (#:G0 #:KEEPER1
+                                                #:IGNORE) :KIND (LET)
+ 50> 51: #:KEEPER1
+ 52> 53: delay v51
+end stack:
+successors c54
+cleanup :BLOCK
+
+IR1 block 4 start c54
+predecessors c29
+
+start stack:
+ 54> 55: delay v53
+ 56>     return v55 lambda REVERSE-TRACE-S1-MOD32 (X)
+end stack:
+successors cNIL
+
+IR1 block 2 start c18
+predecessors c1
+
+start stack:
+ 18> 57: SB-C::%TYPE-CHECK-ERROR/C {GLOBAL-FUNCTION}
+ 58> 59: #:G6
+ 60> 61: 'SB-KERNEL:OBJECT-NOT-FIXNUM-ERROR
+ 62> 63: 'X
+ 64>     known combination {%TYPE-CHECK-ERROR/C v57 } v59 v61 v63 {derived NIL}
+end stack:
+successors cNIL
+
+
+;;;; IR2 component: "DEFUN REVERSE-TRACE-S1-MOD32"
+
+entries:
+    L1: REVERSE-TRACE-S1-MOD32
+
+
+TNs: 4 local, 1 temps, 0 constant, 8 env, 1 comp, 2 global.
+Wired: 15, Unused: 0. 5 blocks, 28 global conflicts.
+
+IR1 block 7
+
+    IR2 block A
+
+IR1 block 0 start c1
+
+    IR2 block B(#4) start c1
+    0: XEP-ALLOCATE-FRAME {#<SB-ASSEM:LABEL 1>}
+    1: VERIFY-ARG-COUNT t1[RCX(a)] :NORMAL {NIL 1}
+    2: XEP-SETUP-SP
+    3: MOVE t2[RDX(d)] :NORMAL => #:G5!3[RSI(d)] :DEBUG-ENVIRONMENT
+    4: NOTE-ENVIRONMENT-START {#<SB-ASSEM:LABEL 2>}
+    5: MOVE #:G5!3[RSI(d)] :DEBUG-ENVIRONMENT
+            => #:G6!4[RDX(d)] :DEBUG-ENVIRONMENT
+    6: FIXNUMP #:G6!4[RDX(d)] :DEBUG-ENVIRONMENT
+               {#S(SB-C::CONDITIONAL-FLAGS :FLAGS (:Z))}
+
+    7: BRANCH-IF
+                 {#<SB-ASSEM:LABEL 3> T #S(SB-C::CONDITIONAL-FLAGS :FLAGS (:Z))}
+
+
+IR1 block 1 start c17
+
+    IR2 block C(#3) start c17
+    0: MOVE t5[RDX(a)] :NORMAL => #:G7!6[RAX(a)] :DEBUG-ENVIRONMENT
+    1: MOVE #:G7!6[RAX(a)] :DEBUG-ENVIRONMENT => X!7[RDI(a)] :DEBUG-ENVIRONMENT
+    2: BRANCH {#<SB-ASSEM:LABEL 4>}
+
+IR1 block 2 start c18
+
+    IR2 block D(#0) start c18
+    L3:
+    0: TYPE-CHECK-ERROR/C #:G6!4[RDX(d)] :DEBUG-ENVIRONMENT
+                          {SB-KERNEL:OBJECT-NOT-FIXNUM-ERROR X}
+
+
+IR1 block 3 start c29
+
+    IR2 block E(#2) start c29
+    L4:
+    0: CURRENT-BINDING-POINTER => t8[S2] :COMPONENT<t9[RAX(d)] :LOAD
+    1: NOTE-ENVIRONMENT-START {#<SB-ASSEM:LABEL 5>}
+    2: FAST-LOGAND-C/FIXNUM=>FIXNUM X!7[RDI(a)] :DEBUG-ENVIRONMENT
+                                    {31}
+                                    => t10[RDX(a)] :NORMAL
+    3: MOVE t10[RDX(a)] :NORMAL => #:KEEPER1!11[RAX(a)] :DEBUG-ENVIRONMENT
+    4: MOVE #:KEEPER1!11[RAX(a)] :DEBUG-ENVIRONMENT
+            => #:KEEPER1!12[RDX(a)] :DEBUG-ENVIRONMENT
+
+IR1 block 4 start c54
+
+    IR2 block F(#1) start c54
+    0: RETURN-SINGLE t13[S1] :ENVIRONMENT t14[S0] :ENVIRONMENT
+                     t15[RDX(d)] :NORMAL
+
+
+IR1 block 1
+
+    IR2 block G
+
+
+
+assembly code for #<SB-C:COMPONENT :NAME "DEFUN REVERSE-TRACE-S1-MOD32" {1201226CB3}>
+
+in the REGULAR section:
+
+        .align  4
+L6:
+
+VOP XEP-ALLOCATE-FRAME {#<SB-ASSEM:LABEL 1>} 
+        .align  4
+L1:
+        SIMPLE-FUN-HEADER-WORD
+        .SKIP   8
+        POP     PTR [RBP+8]
+
+VOP VERIFY-ARG-COUNT t1[RCX(a)] :NORMAL {NIL 1} 
+L7:
+in the ELSEWHERE section:
+L8:
+        BREAK
+L9:
+        BYTE    15
+in the REGULAR section:
+        CMP     6, #<TN t1[RCX(a)] :NORMAL>, 2
+        JMP     NE, L8
+
+VOP XEP-SETUP-SP 
+        LEA     0, #<TN t16[RSP(u)] :NORMAL>, PTR [RBP-8]
+
+VOP MOVE t2[RDX(d)] :NORMAL => #:G5!3[RSI(d)] :DEBUG-ENVIRONMENT 
+        MOV     0, #<TN #:G5!3[RSI(d)] :DEBUG-ENVIRONMENT>, #<TN t2[RDX(d)] :NORMAL>
+
+VOP NOTE-ENVIRONMENT-START {#<SB-ASSEM:LABEL 2>} 
+L2:
+
+VOP MOVE #:G5!3[RSI(d)] :DEBUG-ENVIRONMENT => #:G6!4[RDX(d)] :DEBUG-ENVIRONMENT 
+        MOV     0, #<TN #:G6!4[RDX(d)] :DEBUG-ENVIRONMENT>, #<TN #:G5!3[RSI(d)] :DEBUG-ENVIRONMENT>
+
+VOP FIXNUMP #:G6!4[RDX(d)] :DEBUG-ENVIRONMENT
+            {#S(SB-C::CONDITIONAL-FLAGS :FLAGS (:Z))}
+            
+        TEST    4, #<TN #:G6!4[RDX(d)] :DEBUG-ENVIRONMENT>, 1
+
+VOP BRANCH-IF {#<SB-ASSEM:LABEL 3> T #S(SB-C::CONDITIONAL-FLAGS :FLAGS (:Z))} 
+        JMP     NE, L3
+
+L10:
+
+VOP MOVE t5[RDX(a)] :NORMAL => #:G7!6[RAX(a)] :DEBUG-ENVIRONMENT 
+        MOV     0, #<TN #:G7!6[RAX(a)] :DEBUG-ENVIRONMENT>, #<TN t5[RDX(a)] :NORMAL>
+
+VOP MOVE #:G7!6[RAX(a)] :DEBUG-ENVIRONMENT => X!7[RDI(a)] :DEBUG-ENVIRONMENT 
+        MOV     0, #<TN X!7[RDI(a)] :DEBUG-ENVIRONMENT>, #<TN #:G7!6[RAX(a)] :DEBUG-ENVIRONMENT>
+
+VOP BRANCH {#<SB-ASSEM:LABEL 4>} 
+        JMP     L4
+
+L3:
+
+VOP TYPE-CHECK-ERROR/C #:G6!4[RDX(d)] :DEBUG-ENVIRONMENT
+                       {SB-KERNEL:OBJECT-NOT-FIXNUM-ERROR X}
+                       
+        BREAK
+L11:
+        BYTE    93
+        BYTE    8
+
+L4:
+
+VOP CURRENT-BINDING-POINTER => t8[S2] :COMPONENT<t9[RAX(d)] :LOAD 
+        MOV     0, #<TN t9[RAX(d)] :LOAD>, PTR [R13+16]
+        MOV     0, #<TN t8[S2] :COMPONENT>, #<TN t9[RAX(d)] :LOAD>
+
+VOP NOTE-ENVIRONMENT-START {#<SB-ASSEM:LABEL 5>} 
+L5:
+
+VOP FAST-LOGAND-C/FIXNUM=>FIXNUM X!7[RDI(a)] :DEBUG-ENVIRONMENT
+                                 {31}
+                                 => t10[RDX(a)] :NORMAL 
+        MOV     6, #<TN t10[RDX(a)] :NORMAL>, #<TN X!7[RDI(a)] :DEBUG-ENVIRONMENT>
+        AND     6, #<TN t10[RDX(a)] :NORMAL>, 62
+
+VOP MOVE t10[RDX(a)] :NORMAL => #:KEEPER1!11[RAX(a)] :DEBUG-ENVIRONMENT 
+        MOV     0, #<TN #:KEEPER1!11[RAX(a)] :DEBUG-ENVIRONMENT>, #<TN t10[RDX(a)] :NORMAL>
+
+VOP MOVE #:KEEPER1!11[RAX(a)] :DEBUG-ENVIRONMENT
+         => #:KEEPER1!12[RDX(a)] :DEBUG-ENVIRONMENT 
+        MOV     0, #<TN #:KEEPER1!12[RDX(a)] :DEBUG-ENVIRONMENT>, #<TN #:KEEPER1!11[RAX(a)] :DEBUG-ENVIRONMENT>
+
+L12:
+
+VOP RETURN-SINGLE t13[S1] :ENVIRONMENT t14[S0] :ENVIRONMENT t15[RDX(d)] :NORMAL 
+        LEAVE
+        CLC
+        RET
+
+Assembler input:
+# L13:  (notused)
+    .LISPWORD 1 # data start
+    .ALIGN 4, 0
+## XEP-ALLOCATE-FRAME
+# L6:  (notused)
+    .ALIGN 4, 0 # basic block
+# L1:  (notused)
+    SIMPLE-FUN-HEADER-WORD  # 
+    .SKIP 8
+    POP PTR [RBP+8]
+## VERIFY-ARG-COUNT
+# L7:  (notused)
+    CMP (DWORD), #<TN t1[RCX(a)] :NORMAL>, 2 # 
+    JMP NE, L8
+## XEP-SETUP-SP
+    LEA #<TN t16[RSP(u)] :NORMAL>, PTR [RBP-8]
+## MOVE
+# L2:  (notused)
+    MOV #<TN #:G5!3[RSI(d)] :DEBUG-ENVIRONMENT>, #<TN t2[RDX(d)] :NORMAL> # 
+## FIXNUMP
+    TEST (BYTE), #<TN #:G6!4[RDX(d)] :DEBUG-ENVIRONMENT>, 1
+## BRANCH-IF
+    JMP NE, L3
+## MOVE
+# L10:  (notused)
+    MOV #<TN #:G7!6[RAX(a)] :DEBUG-ENVIRONMENT>, #<TN t5[RDX(a)] :NORMAL> # basic block
+## MOVE
+    MOV #<TN X!7[RDI(a)] :DEBUG-ENVIRONMENT>, #<TN #:G7!6[RAX(a)] :DEBUG-ENVIRONMENT>
+## BRANCH
+    JMP L4
+## TYPE-CHECK-ERROR/C
+L3: 
+    BREAK  # basic block
+# L11:  (notused)
+    BYTE 93 # 
+    BYTE 8
+## CURRENT-BINDING-POINTER
+L4: 
+    MOV #<TN t9[RAX(d)] :LOAD>, PTR [R13+16] # basic block
+    MOV #<TN t8[S2] :COMPONENT>, #<TN t9[RAX(d)] :LOAD>
+## NOTE-ENVIRONMENT-START
+# L5:  (notused)
+    MOV (DWORD), #<TN t10[RDX(a)] :NORMAL>, #<TN X!7[RDI(a)] :DEBUG-ENVIRONMENT> # 
+## FAST-LOGAND-C/FIXNUM=>FIXNUM
+    AND (DWORD), #<TN t10[RDX(a)] :NORMAL>, 62
+## MOVE
+    MOV #<TN #:KEEPER1!11[RAX(a)] :DEBUG-ENVIRONMENT>, #<TN t10[RDX(a)] :NORMAL>
+## RETURN-SINGLE
+# L12:  (notused)
+    LEAVE  # basic block
+    CLC 
+    RET 
+## VERIFY-ARG-COUNT
+L14: L15: L8: 
+    BREAK  # elsewhere start, environment elsewhere start, 
+# L9:  (notused)
+    BYTE 15 # 
+# L16: L17:  (notused)
+    .ALIGN 2 # environment elsewhere start, 
+    .SKIP 8
+    .ALIGN 4
+# Unused labels:
+(L13 L6 L1 L7 L2 L10 L11 L5 L12 L15 L14 L9 L17 L16)
+# end of input
+
+Disassembly of code for #<SB-C:COMPONENT
+                          :NAME "DEFUN REVERSE-TRACE-S1-MOD32" {1201226CB3}>
+
+; Size: 52 bytes. Origin: #x0
+; 00:       8F4508           POP QWORD PTR [RBP+8]
+; 03:       83F902           CMP ECX, 2
+; 06:       752A             JNE L2
+; 08:       488D65F8         LEA RSP, [RBP-8]
+; 0C:       488BF2           MOV RSI, RDX
+; 0F:       F6C201           TEST DL, 1
+; 12:       7508             JNE L0
+; 14:       488BC2           MOV RAX, RDX
+; 17:       488BF8           MOV RDI, RAX
+; 1A:       EB03             JMP L1
+; 1C: L0:   CC5D             INT3 93                          ; OBJECT-NOT-FIXNUM-ERROR
+; 1E:       08               BYTE #X08                        ; RDX(d)
+; 1F: L1:   498B4510         MOV RAX, [R13+16]                ; thread.binding-stack-pointer
+; 23:       488945F8         MOV [RBP-8], RAX
+; 27:       8BD7             MOV EDX, EDI
+; 29:       83E23E           AND EDX, 62
+; 2C:       488BC2           MOV RAX, RDX
+; 2F:       C9               LEAVE
+; 30:       F8               CLC
+; 31:       C3               RET
+; 32: L2:   CC0F             INT3 15                          ; Invalid argument count trap
+
+;;;; component: "DEFUN REVERSE-TRACE-S1-MASK32"
+
+
+IR1 block 0 start c65
+predecessors cNIL
+
+start stack:
+ 65>     bind lambda (SB-C::XEP REVERSE-TRACE-S1-MASK32) (#:G0
+                                                          #:G1) :KIND (SB-C::EXTERNAL)
+ 66> 67: lambda REVERSE-TRACE-S1-MASK32 (X)
+ 68> 69: #:G1
+ 70> 71: lambda (LET (#:G2)) (#:G2)
+ 72>     local combination {(LET (G2)) v71 } v69 {derived *}
+ 73>     bind lambda (LET (#:G2)) (#:G2) :KIND (LET)
+ 74> 75: SB-INT:FIXNUMP {GLOBAL-FUNCTION}
+ 76> 77: #:G2
+ 78> 79: known combination {FIXNUMP v75 } v77 {derived (VALUES BOOLEAN
+                                                               &OPTIONAL)}
+ 80>     if v79 c81 c82
+end stack:
+successors c82 c81
+
+IR1 block 1 start c81
+predecessors c65
+
+start stack:
+ 81> 83: lambda (LET (#:G3)) (#:G3)
+ 84> 85: #:G2
+ 86>     local combination {(LET (G3)) v83 } v85 {derived *}
+ 87>     bind lambda (LET (#:G3)) (#:G3) :KIND (LET)
+ 88> 89: #:G3
+ 90> 91: cast v89 -[#<SB-KERNEL:NUMERIC-UNION-TYPE FIXNUM> -> #<SB-KERNEL:NUMERIC-UNION-TYPE FIXNUM>]
+ 92>     tail local combination {REVERSE-TRACE-S1-MASK32 v67 } v91 {derived (VALUES
+                                                                             (UNSIGNED-BYTE
+                                                                              5)
+                                                                             &OPTIONAL)}
+end stack:
+successors c93
+
+IR1 block 3 start c93
+predecessors c81 cNIL
+
+start stack:
+ 93>     bind lambda REVERSE-TRACE-S1-MASK32 (X)
+ 94>     entry NIL
+ 95> 96: LOGAND {GLOBAL-FUNCTION}
+ 97> 98: X
+ 99>100: '31
+101>102: known combination {LOGAND v96 } v98 v100 {derived (VALUES
+                                                            (UNSIGNED-BYTE 5)
+                                                            &OPTIONAL)}
+end stack:
+successors c103
+cleanup :BLOCK
+
+IR1 block 4 start c103
+predecessors c93
+
+start stack:
+103>104: delay v102
+105>     return v104 lambda REVERSE-TRACE-S1-MASK32 (X)
+end stack:
+successors cNIL
+
+IR1 block 2 start c82
+predecessors c65
+
+start stack:
+ 82>106: SB-C::%TYPE-CHECK-ERROR/C {GLOBAL-FUNCTION}
+107>108: #:G2
+109>110: 'SB-KERNEL:OBJECT-NOT-FIXNUM-ERROR
+111>112: 'X
+113>     known combination {%TYPE-CHECK-ERROR/C v106 } v108 v110 v112 {derived NIL}
+end stack:
+successors cNIL
+
+
+;;;; IR2 component: "DEFUN REVERSE-TRACE-S1-MASK32"
+
+entries:
+    L18: REVERSE-TRACE-S1-MASK32
+
+
+TNs: 3 local, 1 temps, 0 constant, 6 env, 1 comp, 3 global.
+Wired: 13, Unused: 1. 5 blocks, 26 global conflicts.
+
+IR1 block 7
+
+    IR2 block H
+
+IR1 block 0 start c65
+
+    IR2 block I(#4) start c65
+    0: XEP-ALLOCATE-FRAME {#<SB-ASSEM:LABEL 18>}
+    1: VERIFY-ARG-COUNT t17[RCX(a)] :NORMAL {NIL 1}
+    2: XEP-SETUP-SP
+    3: MOVE t18[RDX(d)] :NORMAL => #:G1!19[RSI(d)] :DEBUG-ENVIRONMENT
+    4: NOTE-ENVIRONMENT-START {#<SB-ASSEM:LABEL 19>}
+    5: MOVE #:G1!19[RSI(d)] :DEBUG-ENVIRONMENT
+            => #:G2!20[RDX(d)] :DEBUG-ENVIRONMENT
+    6: FIXNUMP #:G2!20[RDX(d)] :DEBUG-ENVIRONMENT
+               {#S(SB-C::CONDITIONAL-FLAGS :FLAGS (:Z))}
+
+    7: BRANCH-IF
+                 {#<SB-ASSEM:LABEL 20> T #S(SB-C::CONDITIONAL-FLAGS :FLAGS (:Z))}
+
+
+IR1 block 1 start c81
+
+    IR2 block J(#3) start c81
+    0: MOVE t21[RDX(a)] :NORMAL => X!22[RAX(a)] :DEBUG-ENVIRONMENT
+    1: BRANCH {#<SB-ASSEM:LABEL 21>}
+
+IR1 block 2 start c82
+
+    IR2 block K(#0) start c82
+    L20:
+    0: TYPE-CHECK-ERROR/C #:G2!20[RDX(d)] :DEBUG-ENVIRONMENT
+                          {SB-KERNEL:OBJECT-NOT-FIXNUM-ERROR X}
+
+
+IR1 block 3 start c93
+
+    IR2 block L(#2) start c93
+    L21:
+    0: CURRENT-BINDING-POINTER => t23[S2] :COMPONENT<t24[RCX(d)] :LOAD
+    1: NOTE-ENVIRONMENT-START {#<SB-ASSEM:LABEL 22>}
+    2: STEP-INSTRUMENT-BEFORE-VOP
+    3: FAST-LOGAND-C/FIXNUM=>FIXNUM X!22[RAX(a)] :DEBUG-ENVIRONMENT
+                                    {31}
+                                    => t25[RDX(a)] :NORMAL
+
+IR1 block 4 start c103
+
+    IR2 block M(#1) start c103
+    0: RETURN-SINGLE t26[S1] :ENVIRONMENT t27[S0] :ENVIRONMENT
+                     t28[RDX(d)] :NORMAL
+
+
+IR1 block 1
+
+    IR2 block N
+
+
+
+assembly code for #<SB-C:COMPONENT :NAME "DEFUN REVERSE-TRACE-S1-MASK32" {1201280B43}>
+
+in the REGULAR section:
+
+        .align  4
+L23:
+
+VOP XEP-ALLOCATE-FRAME {#<SB-ASSEM:LABEL 18>} 
+        .align  4
+L18:
+        SIMPLE-FUN-HEADER-WORD
+        .SKIP   8
+        POP     PTR [RBP+8]
+
+VOP VERIFY-ARG-COUNT t17[RCX(a)] :NORMAL {NIL 1} 
+L24:
+in the ELSEWHERE section:
+L25:
+        BREAK
+L26:
+        BYTE    15
+in the REGULAR section:
+        CMP     6, #<TN t17[RCX(a)] :NORMAL>, 2
+        JMP     NE, L25
+
+VOP XEP-SETUP-SP 
+        LEA     0, #<TN t16[RSP(u)] :NORMAL>, PTR [RBP-8]
+
+VOP MOVE t18[RDX(d)] :NORMAL => #:G1!19[RSI(d)] :DEBUG-ENVIRONMENT 
+        MOV     0, #<TN #:G1!19[RSI(d)] :DEBUG-ENVIRONMENT>, #<TN t18[RDX(d)] :NORMAL>
+
+VOP NOTE-ENVIRONMENT-START {#<SB-ASSEM:LABEL 19>} 
+L19:
+
+VOP MOVE #:G1!19[RSI(d)] :DEBUG-ENVIRONMENT
+         => #:G2!20[RDX(d)] :DEBUG-ENVIRONMENT 
+        MOV     0, #<TN #:G2!20[RDX(d)] :DEBUG-ENVIRONMENT>, #<TN #:G1!19[RSI(d)] :DEBUG-ENVIRONMENT>
+
+VOP FIXNUMP #:G2!20[RDX(d)] :DEBUG-ENVIRONMENT
+            {#S(SB-C::CONDITIONAL-FLAGS :FLAGS (:Z))}
+            
+        TEST    4, #<TN #:G2!20[RDX(d)] :DEBUG-ENVIRONMENT>, 1
+
+VOP BRANCH-IF {#<SB-ASSEM:LABEL 20> T #S(SB-C::CONDITIONAL-FLAGS :FLAGS (:Z))} 
+        JMP     NE, L20
+
+L27:
+
+VOP MOVE t21[RDX(a)] :NORMAL => X!22[RAX(a)] :DEBUG-ENVIRONMENT 
+        MOV     0, #<TN X!22[RAX(a)] :DEBUG-ENVIRONMENT>, #<TN t21[RDX(a)] :NORMAL>
+
+VOP BRANCH {#<SB-ASSEM:LABEL 21>} 
+        JMP     L21
+
+L20:
+
+VOP TYPE-CHECK-ERROR/C #:G2!20[RDX(d)] :DEBUG-ENVIRONMENT
+                       {SB-KERNEL:OBJECT-NOT-FIXNUM-ERROR X}
+                       
+        BREAK
+L28:
+        BYTE    93
+        BYTE    8
+
+L21:
+
+VOP CURRENT-BINDING-POINTER => t23[S2] :COMPONENT<t24[RCX(d)] :LOAD 
+        MOV     0, #<TN t24[RCX(d)] :LOAD>, PTR [R13+16]
+        MOV     0, #<TN t23[S2] :COMPONENT>, #<TN t24[RCX(d)] :LOAD>
+
+VOP NOTE-ENVIRONMENT-START {#<SB-ASSEM:LABEL 22>} 
+L22:
+
+VOP STEP-INSTRUMENT-BEFORE-VOP 
+        CMP     4, PTR [R13+8], 0
+        JMP     E, L29
+        BREAK   14
+L29:
+L30:
+
+VOP FAST-LOGAND-C/FIXNUM=>FIXNUM X!22[RAX(a)] :DEBUG-ENVIRONMENT
+                                 {31}
+                                 => t25[RDX(a)] :NORMAL 
+        MOV     6, #<TN t25[RDX(a)] :NORMAL>, #<TN X!22[RAX(a)] :DEBUG-ENVIRONMENT>
+        AND     6, #<TN t25[RDX(a)] :NORMAL>, 62
+
+L31:
+
+VOP RETURN-SINGLE t26[S1] :ENVIRONMENT t27[S0] :ENVIRONMENT t28[RDX(d)] :NORMAL 
+        LEAVE
+        CLC
+        RET
+
+Assembler input:
+# L32:  (notused)
+    .LISPWORD 1 # data start
+    .ALIGN 4, 0
+## XEP-ALLOCATE-FRAME
+# L23:  (notused)
+    .ALIGN 4, 0 # basic block
+# L18:  (notused)
+    SIMPLE-FUN-HEADER-WORD  # 
+    .SKIP 8
+    POP PTR [RBP+8]
+## VERIFY-ARG-COUNT
+# L24:  (notused)
+    CMP (DWORD), #<TN t17[RCX(a)] :NORMAL>, 2 # 
+    JMP NE, L25
+## XEP-SETUP-SP
+    LEA #<TN t16[RSP(u)] :NORMAL>, PTR [RBP-8]
+## MOVE
+# L19:  (notused)
+    MOV #<TN #:G1!19[RSI(d)] :DEBUG-ENVIRONMENT>, #<TN t18[RDX(d)] :NORMAL> # 
+## FIXNUMP
+    TEST (BYTE), #<TN #:G2!20[RDX(d)] :DEBUG-ENVIRONMENT>, 1
+## BRANCH-IF
+    JMP NE, L20
+## MOVE
+# L27:  (notused)
+    MOV #<TN X!22[RAX(a)] :DEBUG-ENVIRONMENT>, #<TN t21[RDX(a)] :NORMAL> # basic block
+## BRANCH
+    JMP L21
+## TYPE-CHECK-ERROR/C
+L20: 
+    BREAK  # basic block
+# L28:  (notused)
+    BYTE 93 # 
+    BYTE 8
+## CURRENT-BINDING-POINTER
+L21: 
+    MOV #<TN t24[RCX(d)] :LOAD>, PTR [R13+16] # basic block
+    MOV #<TN t23[S2] :COMPONENT>, #<TN t24[RCX(d)] :LOAD>
+## NOTE-ENVIRONMENT-START
+# L22:  (notused)
+    CMP (BYTE), PTR [R13+8], 0 # 
+## STEP-INSTRUMENT-BEFORE-VOP
+    JMP E, L29
+    BREAK 14
+L29: L30: 
+    MOV (DWORD), #<TN t25[RDX(a)] :NORMAL>, #<TN X!22[RAX(a)] :DEBUG-ENVIRONMENT> # 
+## FAST-LOGAND-C/FIXNUM=>FIXNUM
+    AND (DWORD), #<TN t25[RDX(a)] :NORMAL>, 62
+## RETURN-SINGLE
+# L31:  (notused)
+    LEAVE  # basic block
+    CLC 
+    RET 
+## VERIFY-ARG-COUNT
+L33: L34: L25: 
+    BREAK  # elsewhere start, environment elsewhere start, 
+# L26:  (notused)
+    BYTE 15 # 
+# L35: L36:  (notused)
+    .ALIGN 2 # environment elsewhere start, 
+    .SKIP 8
+    .ALIGN 4
+# Unused labels:
+(L32 L23 L18 L24 L19 L27 L28 L22 L30 L31 L34 L33 L26 L36 L35)
+# end of input
+
+Disassembly of code for #<SB-C:COMPONENT
+                          :NAME "DEFUN REVERSE-TRACE-S1-MASK32" {1201280B43}>
+
+; Size: 55 bytes. Origin: #x0
+; 00:       8F4508           POP QWORD PTR [RBP+8]
+; 03:       83F902           CMP ECX, 2
+; 06:       752D             JNE L3
+; 08:       488D65F8         LEA RSP, [RBP-8]
+; 0C:       488BF2           MOV RSI, RDX
+; 0F:       F6C201           TEST DL, 1
+; 12:       7505             JNE L0
+; 14:       488BC2           MOV RAX, RDX
+; 17:       EB03             JMP L1
+; 19: L0:   CC5D             INT3 93                          ; OBJECT-NOT-FIXNUM-ERROR
+; 1B:       08               BYTE #X08                        ; RDX(d)
+; 1C: L1:   498B4D10         MOV RCX, [R13+16]                ; thread.binding-stack-pointer
+; 20:       48894DF8         MOV [RBP-8], RCX
+; 24:       41807D0800       CMP BYTE PTR [R13+8], 0          ; thread.stepping
+; 29:       7402             JE L2
+; 2B:       CC0E             INT3 14                          ; single-step trap (before)
+; 2D: L2:   8BD0             MOV EDX, EAX
+; 2F:       83E23E           AND EDX, 62
+; 32:       C9               LEAVE
+; 33:       F8               CLC
+; 34:       C3               RET
+; 35: L3:   CC0F             INT3 15                          ; Invalid argument count trap
+
+;;;; component: "top level form"
+
+
+IR1 block 0 start c114
+predecessors cNIL
+
+start stack:
+114>     bind lambda "top level form" () :KIND (SB-C::TOPLEVEL)
+115>116: SB-INT:FIND-UNDELETED-PACKAGE-OR-LOSE {GLOBAL-FUNCTION}
+117>118: '"COMMON-LISP-USER"
+119>120: known combination {FIND-UNDELETED-PACKAGE-OR-LOSE v116 } v118 {derived (VALUES
+                                                                                 PACKAGE
+                                                                                 &OPTIONAL)}
+121>     set *PACKAGE* {SPECIAL} v120
+122>123: 'NIL
+124>125: SB-IMPL::%DEFUN {GLOBAL-FUNCTION}
+126>127: 'REVERSE-TRACE-S1-MOD32
+128>     enclose lambda REVERSE-TRACE-S1-MOD32 (X) {env:}
+129>130: TL-XEP REVERSE-TRACE-S1-MOD32
+131>     full combination {%DEFUN v125 } v127 v130 {derived *}
+132>133: SB-IMPL::%DEFUN {GLOBAL-FUNCTION}
+134>135: 'REVERSE-TRACE-S1-MASK32
+136>     enclose lambda REVERSE-TRACE-S1-MASK32 (X) {env:}
+137>138: TL-XEP REVERSE-TRACE-S1-MASK32
+139>     full combination {%DEFUN v133 } v135 v138 {derived *}
+140>     return v123 lambda "top level form" ()
+end stack:
+successors cNIL
+
+
+;;;; IR2 component: "top level form"
+
+entries:
+    L37: "top level form"
+
+
+TNs: 27 local, 14 temps, 7 constant, 2 env, 1 comp, 0 global.
+Wired: 30, Unused: 3. 1 block, 2 global conflicts.
+
+IR1 block 3
+
+    IR2 block O
+
+IR1 block 0 start c114
+
+    IR2 block P(#0) start c114
+    0: XEP-ALLOCATE-FRAME {#<SB-ASSEM:LABEL 37>}
+    1: XEP-SETUP-SP
+    2: CURRENT-BINDING-POINTER => t29[S2] :COMPONENT<t30[RAX(d)] :LOAD
+    3: NOTE-ENVIRONMENT-START {#<SB-ASSEM:LABEL 38>}
+    4: ALLOCATE-FULL-CALL-FRAME {1} => t31[RSP(a)] :NORMAL
+    5: MOVE-ARG '"COMMON-LISP-USER"!32[Const4] :CONSTANT>t33[RDX(d)] :LOAD
+                t31[RSP(a)] :NORMAL
+                => t34[RDX(d)] :NORMAL
+    6: CALL-NAMED t31[RSP(a)] :NORMAL t34[RDX(d)] :NORMAL
+                  {(#<SB-C:TN t34[RDX(d)] :NORMAL>) 1 SB-INT:FIND-UNDELETED-PACKAGE-OR-LOSE 1 NIL}
+                  => t35[RDX(d)] :NORMAL
+    7: SET '*PACKAGE*!36[Immed] :CONSTANT t35[RDX(d)] :NORMAL
+    8: MOVE t37[Const8] :CONSTANT>t38[RDI(d)] :LOAD => t39[RDI(d)] :NORMAL
+    9: ALLOCATE-FULL-CALL-FRAME {2} => t40[RSP(a)] :NORMAL
+    10: MOVE-ARG 'REVERSE-TRACE-S1-MOD32!41[Const6] :CONSTANT>t42[RDX(d)] :LOAD
+                 t40[RSP(a)] :NORMAL
+                 => t43[RDX(d)] :NORMAL
+    11: CALL-NAMED t40[RSP(a)] :NORMAL t43[RDX(d)] :NORMAL t39[RDI(d)] :NORMAL
+                   {(#<SB-C:TN t43[RDX(d)] :NORMAL> #<SB-C:TN t39[RDI(d)] :NORMAL>) 2 SB-IMPL::%DEFUN 0 NIL}
+
+    12: MOVE t44[Const9] :CONSTANT>t45[RDI(d)] :LOAD => t46[RDI(d)] :NORMAL
+    13: ALLOCATE-FULL-CALL-FRAME {2} => t47[RSP(a)] :NORMAL
+    14: MOVE-ARG 'REVERSE-TRACE-S1-MASK32!48[Const7] :CONSTANT>t49[RDX(d)] :LOAD
+                 t47[RSP(a)] :NORMAL
+                 => t50[RDX(d)] :NORMAL
+    15: CALL-NAMED t47[RSP(a)] :NORMAL t50[RDX(d)] :NORMAL t46[RDI(d)] :NORMAL
+                   {(#<SB-C:TN t50[RDX(d)] :NORMAL> #<SB-C:TN t46[RDI(d)] :NORMAL>) 2 SB-IMPL::%DEFUN 0 NIL}
+
+    16: MOVE 'NIL!51 :CONSTANT => t52[RDX(d)] :NORMAL
+    17: RETURN-SINGLE t53[S1] :ENVIRONMENT t54[S0] :ENVIRONMENT
+                      t52[RDX(d)] :NORMAL
+
+
+IR1 block 1
+
+    IR2 block Q
+
+
+
+assembly code for #<SB-C:COMPONENT :NAME "top level form" {1201214C33}>
+
+in the REGULAR section:
+
+        .align  4
+L39:
+
+VOP XEP-ALLOCATE-FRAME {#<SB-ASSEM:LABEL 37>} 
+        .align  4
+L37:
+        SIMPLE-FUN-HEADER-WORD
+        .SKIP   8
+        POP     PTR [RBP+8]
+
+VOP XEP-SETUP-SP 
+        LEA     0, #<TN t16[RSP(u)] :NORMAL>, PTR [RBP-8]
+
+VOP CURRENT-BINDING-POINTER => t29[S2] :COMPONENT<t30[RAX(d)] :LOAD 
+        MOV     0, #<TN t30[RAX(d)] :LOAD>, PTR [R13+16]
+        MOV     0, #<TN t29[S2] :COMPONENT>, #<TN t30[RAX(d)] :LOAD>
+
+VOP NOTE-ENVIRONMENT-START {#<SB-ASSEM:LABEL 38>} 
+L38:
+
+VOP ALLOCATE-FULL-CALL-FRAME {1} => t31[RSP(a)] :NORMAL 
+        SUB     0, #<TN t16[RSP(u)] :NORMAL>, 16
+
+VOP MOVE-ARG '"COMMON-LISP-USER"!32[Const4] :CONSTANT>t33[RDX(d)] :LOAD
+             t31[RSP(a)] :NORMAL
+             => t34[RDX(d)] :NORMAL 
+        MOV     0, #<TN t33[RDX(d)] :LOAD>, #<TN '"COMMON-LISP-USER"!32[Const4] :CONSTANT>
+
+VOP CALL-NAMED t31[RSP(a)] :NORMAL t34[RDX(d)] :NORMAL
+               {(#<SB-C:TN t34[RDX(d)] :NORMAL>) 1 SB-INT:FIND-UNDELETED-PACKAGE-OR-LOSE 1 NIL}
+               => t35[RDX(d)] :NORMAL 
+        MOV     0, #<TN t55[RCX(u)] :NORMAL>, 2
+        MOV     7, PTR [RSP+0], #<TN t56[RBP(u)] :NORMAL>
+        MOV     0, #<TN t56[RBP(u)] :NORMAL>, #<TN t31[RSP(a)] :NORMAL>
+L40:
+L41:
+        MOV     0, #<TN t57[RAX(u)] :NORMAL>, PTR [R12+41]
+        CALL    PTR [RAX+#S(FIXUP
+                            :NAME FIND-UNDELETED-PACKAGE-OR-LOSE
+                            :FLAVOR LINKAGE-CELL
+                            :OFFSET 0)]
+L42:
+
+VOP SET '*PACKAGE*!36[Immed] :CONSTANT t35[RDX(d)] :NORMAL 
+        LEA     0, #<TN t58[R8(u)] :NORMAL>, PTR [R13+#S(FIXUP
+                                                         :NAME *PACKAGE*
+                                                         :FLAVOR SYMBOL-TLS-INDEX
+                                                         :OFFSET 0)]
+        CMP     7, PTR [R8+0], 18446744073709551615
+        JMP     NE, L43
+        MOV     0, #<TN t58[R8(u)] :NORMAL>, #S(FIXUP
+                                                :NAME *PACKAGE*
+                                                :FLAVOR IMMOBILE-SYMBOL
+                                                :OFFSET 1)
+L43:
+        MOV     7, PTR [R8+0], #<TN t35[RDX(d)] :NORMAL>
+
+VOP MOVE t37[Const8] :CONSTANT>t38[RDI(d)] :LOAD => t39[RDI(d)] :NORMAL 
+        MOV     0, #<TN t38[RDI(d)] :LOAD>, #<TN t37[Const8] :CONSTANT>
+
+VOP ALLOCATE-FULL-CALL-FRAME {2} => t40[RSP(a)] :NORMAL 
+        SUB     0, #<TN t16[RSP(u)] :NORMAL>, 16
+
+VOP MOVE-ARG 'REVERSE-TRACE-S1-MOD32!41[Const6] :CONSTANT>t42[RDX(d)] :LOAD
+             t40[RSP(a)] :NORMAL
+             => t43[RDX(d)] :NORMAL 
+        MOV     0, #<TN t42[RDX(d)] :LOAD>, #<TN 'REVERSE-TRACE-S1-MOD32!41[Const6] :CONSTANT>
+
+VOP CALL-NAMED t40[RSP(a)] :NORMAL t43[RDX(d)] :NORMAL t39[RDI(d)] :NORMAL
+               {(#<SB-C:TN t43[RDX(d)] :NORMAL> #<SB-C:TN t39[RDI(d)] :NORMAL>) 2 SB-IMPL::%DEFUN 0 NIL}
+               
+        MOV     0, #<TN t59[RCX(u)] :NORMAL>, 4
+        MOV     7, PTR [RSP+0], #<TN t56[RBP(u)] :NORMAL>
+        MOV     0, #<TN t56[RBP(u)] :NORMAL>, #<TN t40[RSP(a)] :NORMAL>
+L44:
+L45:
+        MOV     0, #<TN t57[RAX(u)] :NORMAL>, PTR [R12+41]
+        CALL    PTR [RAX+#S(FIXUP :NAME %DEFUN :FLAVOR LINKAGE-CELL :OFFSET 0)]
+L46:
+        CMOV    0, C, #<TN t16[RSP(u)] :NORMAL>, #<TN t60[RBX(u)] :NORMAL>
+
+VOP MOVE t44[Const9] :CONSTANT>t45[RDI(d)] :LOAD => t46[RDI(d)] :NORMAL 
+        MOV     0, #<TN t45[RDI(d)] :LOAD>, #<TN t44[Const9] :CONSTANT>
+
+VOP ALLOCATE-FULL-CALL-FRAME {2} => t47[RSP(a)] :NORMAL 
+        SUB     0, #<TN t16[RSP(u)] :NORMAL>, 16
+
+VOP MOVE-ARG 'REVERSE-TRACE-S1-MASK32!48[Const7] :CONSTANT>t49[RDX(d)] :LOAD
+             t47[RSP(a)] :NORMAL
+             => t50[RDX(d)] :NORMAL 
+        MOV     0, #<TN t49[RDX(d)] :LOAD>, #<TN 'REVERSE-TRACE-S1-MASK32!48[Const7] :CONSTANT>
+
+VOP CALL-NAMED t47[RSP(a)] :NORMAL t50[RDX(d)] :NORMAL t46[RDI(d)] :NORMAL
+               {(#<SB-C:TN t50[RDX(d)] :NORMAL> #<SB-C:TN t46[RDI(d)] :NORMAL>) 2 SB-IMPL::%DEFUN 0 NIL}
+               
+        MOV     0, #<TN t61[RCX(u)] :NORMAL>, 4
+        MOV     7, PTR [RSP+0], #<TN t56[RBP(u)] :NORMAL>
+        MOV     0, #<TN t56[RBP(u)] :NORMAL>, #<TN t47[RSP(a)] :NORMAL>
+L47:
+L48:
+        MOV     0, #<TN t57[RAX(u)] :NORMAL>, PTR [R12+41]
+        CALL    PTR [RAX+#S(FIXUP :NAME %DEFUN :FLAVOR LINKAGE-CELL :OFFSET 0)]
+L49:
+        CMOV    0, C, #<TN t16[RSP(u)] :NORMAL>, #<TN t62[RBX(u)] :NORMAL>
+
+VOP MOVE 'NIL!51 :CONSTANT => t52[RDX(d)] :NORMAL 
+        MOV     0, #<TN t52[RDX(d)] :NORMAL>, #<TN t63[R12(u)] :NORMAL>
+
+VOP RETURN-SINGLE t53[S1] :ENVIRONMENT t54[S0] :ENVIRONMENT t52[RDX(d)] :NORMAL 
+        LEAVE
+        CLC
+        RET
+
+Assembler input:
+# L50:  (notused)
+    .LISPWORD 1 # data start
+    .ALIGN 4, 0
+## XEP-ALLOCATE-FRAME
+# L39:  (notused)
+    .ALIGN 4, 0 # basic block
+# L37:  (notused)
+    SIMPLE-FUN-HEADER-WORD  # 
+    .SKIP 8
+    POP PTR [RBP+8]
+## XEP-SETUP-SP
+    LEA #<TN t16[RSP(u)] :NORMAL>, PTR [RBP-8]
+## CURRENT-BINDING-POINTER
+    MOV #<TN t30[RAX(d)] :LOAD>, PTR [R13+16]
+    MOV #<TN t29[S2] :COMPONENT>, #<TN t30[RAX(d)] :LOAD>
+## NOTE-ENVIRONMENT-START
+# L38:  (notused)
+    SUB #<TN t16[RSP(u)] :NORMAL>, 16 # 
+## MOVE-ARG
+    MOV #<TN t33[RDX(d)] :LOAD>, #<TN '"COMMON-LISP-USER"!32[Const4] :CONSTANT>
+## CALL-NAMED
+    MOV #<TN t55[RCX(u)] :NORMAL>, 2
+    MOV (QWORD), PTR [RSP+0], #<TN t56[RBP(u)] :NORMAL>
+    MOV #<TN t56[RBP(u)] :NORMAL>, #<TN t31[RSP(a)] :NORMAL>
+# L40: L41:  (notused)
+    MOV #<TN t57[RAX(u)] :NORMAL>, PTR [R12+41] # 
+    CALL PTR [RAX+#S(FIXUP :NAME FIND-UNDELETED-PACKAGE-OR-LOSE :FLAVOR LINKAGE-CELL :OFFSET 0)]
+# L42:  (notused)
+    LEA #<TN t58[R8(u)] :NORMAL>, PTR [R13+#S(FIXUP :NAME *PACKAGE* :FLAVOR SYMBOL-TLS-INDEX :OFFSET 0)] # 
+## SET
+    CMP (QWORD), PTR [R8+0], 18446744073709551615
+    JMP NE, L43
+    MOV #<TN t58[R8(u)] :NORMAL>, #S(FIXUP :NAME *PACKAGE* :FLAVOR IMMOBILE-SYMBOL :OFFSET 1)
+L43: 
+    MOV (QWORD), PTR [R8+0], #<TN t35[RDX(d)] :NORMAL> # 
+## MOVE
+    MOV #<TN t38[RDI(d)] :LOAD>, #<TN t37[Const8] :CONSTANT>
+## ALLOCATE-FULL-CALL-FRAME
+    SUB #<TN t16[RSP(u)] :NORMAL>, 16
+## MOVE-ARG
+    MOV #<TN t42[RDX(d)] :LOAD>, #<TN 'REVERSE-TRACE-S1-MOD32!41[Const6] :CONSTANT>
+## CALL-NAMED
+    MOV #<TN t59[RCX(u)] :NORMAL>, 4
+    MOV (QWORD), PTR [RSP+0], #<TN t56[RBP(u)] :NORMAL>
+    MOV #<TN t56[RBP(u)] :NORMAL>, #<TN t40[RSP(a)] :NORMAL>
+# L44: L45:  (notused)
+    MOV #<TN t57[RAX(u)] :NORMAL>, PTR [R12+41] # 
+    CALL PTR [RAX+#S(FIXUP :NAME %DEFUN :FLAVOR LINKAGE-CELL :OFFSET 0)]
+# L46:  (notused)
+    CMOV C, #<TN t16[RSP(u)] :NORMAL>, #<TN t60[RBX(u)] :NORMAL> # 
+## MOVE
+    MOV #<TN t45[RDI(d)] :LOAD>, #<TN t44[Const9] :CONSTANT>
+## ALLOCATE-FULL-CALL-FRAME
+    SUB #<TN t16[RSP(u)] :NORMAL>, 16
+## MOVE-ARG
+    MOV #<TN t49[RDX(d)] :LOAD>, #<TN 'REVERSE-TRACE-S1-MASK32!48[Const7] :CONSTANT>
+## CALL-NAMED
+    MOV #<TN t61[RCX(u)] :NORMAL>, 4
+    MOV (QWORD), PTR [RSP+0], #<TN t56[RBP(u)] :NORMAL>
+    MOV #<TN t56[RBP(u)] :NORMAL>, #<TN t47[RSP(a)] :NORMAL>
+# L47: L48:  (notused)
+    MOV #<TN t57[RAX(u)] :NORMAL>, PTR [R12+41] # 
+    CALL PTR [RAX+#S(FIXUP :NAME %DEFUN :FLAVOR LINKAGE-CELL :OFFSET 0)]
+# L49:  (notused)
+    CMOV C, #<TN t16[RSP(u)] :NORMAL>, #<TN t62[RBX(u)] :NORMAL> # 
+## MOVE
+    MOV #<TN t52[RDX(d)] :NORMAL>, #<TN t63[R12(u)] :NORMAL>
+## RETURN-SINGLE
+    LEAVE 
+    CLC 
+    RET 
+# L51: L52: L53:  (notused)
+    .ALIGN 2 # elsewhere start, environment elsewhere start, 
+    .SKIP 8
+    .ALIGN 4
+# Unused labels:
+(L50 L39 L37 L38 L41 L40 L42 L45 L44 L46 L48 L47 L49 L53 L52 L51)
+# end of input
+
+Disassembly of code for #<SB-C:COMPONENT :NAME "top level form" {1201214C33}>
+
+; Size: 167 bytes. Origin: #x0
+; 00:       8F4508           POP QWORD PTR [RBP+8]
+; 03:       488D65F8         LEA RSP, [RBP-8]
+; 07:       498B4510         MOV RAX, [R13+16]                ; thread.binding-stack-pointer
+; 0B:       488945F8         MOV [RBP-8], RAX
+; 0F:       4883EC10         SUB RSP, 16
+; 13:       488B1596FFFFFF   MOV RDX, [RIP-106]
+; 1A:       B902000000       MOV ECX, 2
+; 1F:       48892C24         MOV [RSP], RBP
+; 23:       488BEC           MOV RBP, RSP
+; 26:       498B442429       MOV RAX, [R12+41]                ; LISP-LINKAGE-TABLE
+; 2B:       FF9000000000     CALL [RAX]                       ; 0
+; 31:       4D8D8500000000   LEA R8, [R13]                    ; thread.no-tls-value-marker
+; 38:       498338FF         CMP QWORD PTR [R8], -1
+; 3C:       7506             JNE L0
+; 3E:       41B801000000     MOV R8D, 1
+; 44: L0:   498910           MOV [R8], RDX
+; 47:       488B3D82FFFFFF   MOV RDI, [RIP-126]
+; 4E:       4883EC10         SUB RSP, 16
+; 52:       488B1567FFFFFF   MOV RDX, [RIP-153]
+; 59:       B904000000       MOV ECX, 4
+; 5E:       48892C24         MOV [RSP], RBP
+; 62:       488BEC           MOV RBP, RSP
+; 65:       498B442429       MOV RAX, [R12+41]                ; LISP-LINKAGE-TABLE
+; 6A:       FF9000000000     CALL [RAX]                       ; 0
+; 70:       480F42E3         CMOVB RSP, RBX
+; 74:       488B3D5DFFFFFF   MOV RDI, [RIP-163]
+; 7B:       4883EC10         SUB RSP, 16
+; 7F:       488B1542FFFFFF   MOV RDX, [RIP-190]
+; 86:       B904000000       MOV ECX, 4
+; 8B:       48892C24         MOV [RSP], RBP
+; 8F:       488BEC           MOV RBP, RSP
+; 92:       498B442429       MOV RAX, [R12+41]                ; LISP-LINKAGE-TABLE
+; 97:       FF9000000000     CALL [RAX]                       ; 0
+; 9D:       480F42E3         CMOVB RSP, RBX
+; A1:       498BD4           MOV RDX, R12                     ; NIL
+; A4:       C9               LEAVE
+; A5:       F8               CLC
+; A6:       C3               RET

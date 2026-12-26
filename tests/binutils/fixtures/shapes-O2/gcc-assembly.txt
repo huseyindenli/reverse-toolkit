@@ -1,0 +1,223 @@
+	.file	"shapes.c"
+	.text
+	.p2align 4
+	.type	add_weights, @function
+add_weights:
+.LFB0:
+	.cfi_startproc
+	endbr64
+	testl	%edi, %edi
+	jle	.L5
+	movl	$1, %eax
+	xorl	%ecx, %ecx
+	leaq	-4+shapes_weights(%rip), %rsi
+.L3:
+	movl	%eax, %edx
+	addl	(%rsi,%rax,4), %ecx
+	addq	$1, %rax
+	cmpl	%edx, %edi
+	jle	.L1
+	cmpl	$3, %edx
+	jle	.L3
+.L1:
+	movl	%ecx, %eax
+	ret
+	.p2align 4,,10
+	.p2align 3
+.L5:
+	xorl	%ecx, %ecx
+	movl	%ecx, %eax
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	add_weights, .-add_weights
+	.p2align 4
+	.type	twice, @function
+twice:
+.LFB1:
+	.cfi_startproc
+	endbr64
+	leal	(%rdi,%rdi), %eax
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	twice, .-twice
+	.p2align 4
+	.globl	shapes_apply
+	.type	shapes_apply, @function
+shapes_apply:
+.LFB2:
+	.cfi_startproc
+	endbr64
+	cmpq	$1, %rdi
+	jbe	.L14
+	movl	%esi, %eax
+	ret
+	.p2align 4,,10
+	.p2align 3
+.L14:
+	leaq	shapes_table(%rip), %rdx
+	movq	(%rdx,%rdi,8), %rdx
+	movl	%esi, %edi
+	jmp	*%rdx
+	.cfi_endproc
+.LFE2:
+	.size	shapes_apply, .-shapes_apply
+	.section	.text.unlikely,"ax",@progbits
+.LCOLDB0:
+	.text
+.LHOTB0:
+	.p2align 4
+	.globl	shapes_dispatch
+	.type	shapes_dispatch, @function
+shapes_dispatch:
+.LFB3:
+	.cfi_startproc
+	endbr64
+	cmpl	$6, %edi
+	ja	.L27
+	leaq	.L18(%rip), %rdx
+	movl	%edi, %edi
+	movslq	(%rdx,%rdi,4), %rax
+	addq	%rdx, %rax
+	notrack jmp	*%rax
+	.section	.rodata
+	.align 4
+	.align 4
+.L18:
+	.long	.L24-.L18
+	.long	.L23-.L18
+	.long	.L22-.L18
+	.long	.L21-.L18
+	.long	.L20-.L18
+	.long	.L19-.L18
+	.long	.L17-.L18
+	.text
+	.p2align 4,,10
+	.p2align 3
+.L19:
+	andl	$7, %esi
+	leaq	shapes_name(%rip), %rax
+	movsbl	(%rax,%rsi), %eax
+	ret
+	.p2align 4,,10
+	.p2align 3
+.L17:
+	movl	shapes_counter(%rip), %eax
+	leal	1(%rax), %edx
+	movl	%edx, shapes_counter(%rip)
+	ret
+	.p2align 4,,10
+	.p2align 3
+.L24:
+	leal	1(%rsi), %eax
+	ret
+	.p2align 4,,10
+	.p2align 3
+.L23:
+	leal	(%rsi,%rsi,2), %eax
+	ret
+	.p2align 4,,10
+	.p2align 3
+.L22:
+	leal	-7(%rsi), %eax
+	ret
+	.p2align 4,,10
+	.p2align 3
+.L21:
+	movl	%esi, %eax
+	xorl	$85, %eax
+	ret
+	.p2align 4,,10
+	.p2align 3
+.L20:
+	movl	$1, %edx
+	xorl	%eax, %eax
+	leaq	-4+shapes_weights(%rip), %rdi
+	testl	%esi, %esi
+	jle	.L34
+.L25:
+	movl	%edx, %ecx
+	addl	(%rdi,%rdx,4), %eax
+	addq	$1, %rdx
+	cmpl	%ecx, %esi
+	jle	.L15
+	cmpl	$3, %ecx
+	jle	.L25
+	ret
+	.p2align 4,,10
+	.p2align 3
+.L15:
+	ret
+	.p2align 4,,10
+	.p2align 3
+.L34:
+	ret
+	.cfi_endproc
+	.section	.text.unlikely
+	.cfi_startproc
+	.type	shapes_dispatch.cold, @function
+shapes_dispatch.cold:
+.LFSB3:
+.L27:
+	xorl	%eax, %eax
+	ret
+	.cfi_endproc
+.LFE3:
+	.text
+	.size	shapes_dispatch, .-shapes_dispatch
+	.section	.text.unlikely
+	.size	shapes_dispatch.cold, .-shapes_dispatch.cold
+.LCOLDE0:
+	.text
+.LHOTE0:
+	.globl	shapes_table
+	.section	.data.rel.ro.local,"aw"
+	.align 16
+	.type	shapes_table, @object
+	.size	shapes_table, 16
+shapes_table:
+	.quad	add_weights
+	.quad	twice
+	.globl	shapes_name
+	.section	.rodata
+	.align 8
+	.type	shapes_name, @object
+	.size	shapes_name, 15
+shapes_name:
+	.string	"reverse-shapes"
+	.globl	shapes_weights
+	.data
+	.align 16
+	.type	shapes_weights, @object
+	.size	shapes_weights, 16
+shapes_weights:
+	.long	3
+	.long	1
+	.long	4
+	.long	1
+	.globl	shapes_counter
+	.bss
+	.align 4
+	.type	shapes_counter, @object
+	.size	shapes_counter, 4
+shapes_counter:
+	.zero	4
+	.ident	"GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+	.section	.note.GNU-stack,"",@progbits
+	.section	.note.gnu.property,"a"
+	.align 8
+	.long	1f - 0f
+	.long	4f - 1f
+	.long	5
+0:
+	.string	"GNU"
+1:
+	.align 8
+	.long	0xc0000002
+	.long	3f - 2f
+2:
+	.long	0x3
+3:
+	.align 8
+4:

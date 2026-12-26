@@ -1,0 +1,9 @@
+(defpackage "REVERSE-TOOL-EVIDENCE"
+  (:use "CL")
+  (:export "MAP-SBCL-TRACE-EVIDENCE"
+           "MAP-BINUTILS-EVIDENCE"
+           "TOOL-EVIDENCE-ERROR"
+           "TOOL-EVIDENCE-ERROR-CODE"
+           "TOOL-EVIDENCE-ERROR-FIELD"))
+
+(in-package "REVERSE-TOOL-EVIDENCE")

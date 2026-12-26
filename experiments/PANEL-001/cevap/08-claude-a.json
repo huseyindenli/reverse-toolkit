@@ -1,0 +1,19 @@
+{
+ "effort": "low",
+ "error": false,
+ "exit": 0,
+ "group": 8,
+ "list-price-usd": 0.0995462,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "order": "a",
+ "output-tokens": 773,
+ "requested-model": "claude-opus-5-5",
+ "safety-stops": 0,
+ "seconds": 9,
+ "steps": [],
+ "text": "```json\n[{\"id\":1,\"stance\":\"contradicts\"},{\"id\":2,\"stance\":\"supports\"},{\"id\":3,\"stance\":\"supports\"},{\"id\":4,\"stance\":\"supports\"},{\"id\":5,\"stance\":\"supports\"},{\"id\":6,\"stance\":\"supports\"},{\"id\":7,\"stance\":\"supports\"},{\"id\":8,\"stance\":\"supports\"},{\"id\":9,\"stance\":\"supports\"},{\"id\":10,\"stance\":\"supports\"},{\"id\":11,\"stance\":\"supports\"},{\"id\":12,\"stance\":\"supports\"},{\"id\":13,\"stance\":\"supports\"},{\"id\":14,\"stance\":\"supports\"},{\"id\":15,\"stance\":\"contradicts\"},{\"id\":16,\"stance\":\"supports\"}]\n```",
+ "turns": 1,
+ "who": "claude"
+}

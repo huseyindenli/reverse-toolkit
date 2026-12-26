@@ -1,0 +1,183 @@
+
+floor-div-mod-O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <floor_div_mod>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   %rbp
+   5:	48 89 e5             	mov    %rsp,%rbp
+   8:	89 7d ec             	mov    %edi,-0x14(%rbp)
+   b:	89 75 e8             	mov    %esi,-0x18(%rbp)
+   e:	48 89 55 e0          	mov    %rdx,-0x20(%rbp)
+  12:	48 89 4d d8          	mov    %rcx,-0x28(%rbp)
+  16:	8b 45 ec             	mov    -0x14(%rbp),%eax
+  19:	99                   	cltd
+  1a:	f7 7d e8             	idivl  -0x18(%rbp)
+  1d:	89 45 f8             	mov    %eax,-0x8(%rbp)
+  20:	8b 45 ec             	mov    -0x14(%rbp),%eax
+  23:	99                   	cltd
+  24:	f7 7d e8             	idivl  -0x18(%rbp)
+  27:	89 55 fc             	mov    %edx,-0x4(%rbp)
+  2a:	83 7d fc 00          	cmpl   $0x0,-0x4(%rbp)
+  2e:	79 0a                	jns    3a <floor_div_mod+0x3a>
+  30:	83 6d f8 01          	subl   $0x1,-0x8(%rbp)
+  34:	8b 45 e8             	mov    -0x18(%rbp),%eax
+  37:	01 45 fc             	add    %eax,-0x4(%rbp)
+  3a:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  3e:	8b 55 f8             	mov    -0x8(%rbp),%edx
+  41:	89 10                	mov    %edx,(%rax)
+  43:	48 8b 45 d8          	mov    -0x28(%rbp),%rax
+  47:	8b 55 fc             	mov    -0x4(%rbp),%edx
+  4a:	89 10                	mov    %edx,(%rax)
+  4c:	90                   	nop
+  4d:	5d                   	pop    %rbp
+  4e:	c3                   	ret
+
+000000000000004f <parse_field>:
+  4f:	f3 0f 1e fa          	endbr64
+  53:	55                   	push   %rbp
+  54:	48 89 e5             	mov    %rsp,%rbp
+  57:	48 83 ec 40          	sub    $0x40,%rsp
+  5b:	48 89 7d e8          	mov    %rdi,-0x18(%rbp)
+  5f:	48 89 75 e0          	mov    %rsi,-0x20(%rbp)
+  63:	48 89 55 d8          	mov    %rdx,-0x28(%rbp)
+  67:	48 89 4d d0          	mov    %rcx,-0x30(%rbp)
+  6b:	4c 89 45 c8          	mov    %r8,-0x38(%rbp)
+  6f:	e8 00 00 00 00       	call   74 <parse_field+0x25>	70: R_X86_64_PLT32	__errno_location-0x4
+  74:	c7 00 00 00 00 00    	movl   $0x0,(%rax)
+  7a:	48 8b 4d e0          	mov    -0x20(%rbp),%rcx
+  7e:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  82:	ba 0a 00 00 00       	mov    $0xa,%edx
+  87:	48 89 ce             	mov    %rcx,%rsi
+  8a:	48 89 c7             	mov    %rax,%rdi
+  8d:	e8 00 00 00 00       	call   92 <parse_field+0x43>	8e: R_X86_64_PLT32	strtoll-0x4
+  92:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  96:	e8 00 00 00 00       	call   9b <parse_field+0x4c>	97: R_X86_64_PLT32	__errno_location-0x4
+  9b:	8b 00                	mov    (%rax),%eax
+  9d:	85 c0                	test   %eax,%eax
+  9f:	75 21                	jne    c2 <parse_field+0x73>
+  a1:	48 8b 45 e0          	mov    -0x20(%rbp),%rax
+  a5:	48 8b 00             	mov    (%rax),%rax
+  a8:	48 39 45 e8          	cmp    %rax,-0x18(%rbp)
+  ac:	74 14                	je     c2 <parse_field+0x73>
+  ae:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  b2:	48 3b 45 d8          	cmp    -0x28(%rbp),%rax
+  b6:	7c 0a                	jl     c2 <parse_field+0x73>
+  b8:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  bc:	48 3b 45 d0          	cmp    -0x30(%rbp),%rax
+  c0:	7e 07                	jle    c9 <parse_field+0x7a>
+  c2:	b8 00 00 00 00       	mov    $0x0,%eax
+  c7:	eb 11                	jmp    da <parse_field+0x8b>
+  c9:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  cd:	89 c2                	mov    %eax,%edx
+  cf:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+  d3:	89 10                	mov    %edx,(%rax)
+  d5:	b8 01 00 00 00       	mov    $0x1,%eax
+  da:	c9                   	leave
+  db:	c3                   	ret
+
+00000000000000dc <main>:
+  dc:	f3 0f 1e fa          	endbr64
+  e0:	55                   	push   %rbp
+  e1:	48 89 e5             	mov    %rsp,%rbp
+  e4:	48 83 c4 80          	add    $0xffffffffffffff80,%rsp
+  e8:	64 48 8b 04 25 28 00 00 00 	mov    %fs:0x28,%rax
+  f1:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  f5:	31 c0                	xor    %eax,%eax
+  f7:	48 c7 45 a0 00 00 00 00 	movq   $0x0,-0x60(%rbp)
+  ff:	e9 fb 00 00 00       	jmp    1ff <main+0x123>
+ 104:	48 8d 45 b0          	lea    -0x50(%rbp),%rax
+ 108:	48 89 c7             	mov    %rax,%rdi
+ 10b:	e8 00 00 00 00       	call   110 <main+0x34>	10c: R_X86_64_PLT32	strlen-0x4
+ 110:	48 89 45 a8          	mov    %rax,-0x58(%rbp)
+ 114:	48 83 45 a0 01       	addq   $0x1,-0x60(%rbp)
+ 119:	48 83 7d a8 00       	cmpq   $0x0,-0x58(%rbp)
+ 11e:	74 77                	je     197 <main+0xbb>
+ 120:	48 8b 45 a8          	mov    -0x58(%rbp),%rax
+ 124:	48 83 e8 01          	sub    $0x1,%rax
+ 128:	0f b6 44 05 b0       	movzbl -0x50(%rbp,%rax,1),%eax
+ 12d:	3c 0a                	cmp    $0xa,%al
+ 12f:	75 66                	jne    197 <main+0xbb>
+ 131:	48 8d 55 88          	lea    -0x78(%rbp),%rdx
+ 135:	48 8d 75 98          	lea    -0x68(%rbp),%rsi
+ 139:	48 8d 45 b0          	lea    -0x50(%rbp),%rax
+ 13d:	49 89 d0             	mov    %rdx,%r8
+ 140:	b9 ff ff ff 7f       	mov    $0x7fffffff,%ecx
+ 145:	48 c7 c2 00 00 00 80 	mov    $0xffffffff80000000,%rdx
+ 14c:	48 89 c7             	mov    %rax,%rdi
+ 14f:	e8 fb fe ff ff       	call   4f <parse_field>
+ 154:	85 c0                	test   %eax,%eax
+ 156:	74 3f                	je     197 <main+0xbb>
+ 158:	48 8b 45 98          	mov    -0x68(%rbp),%rax
+ 15c:	0f b6 00             	movzbl (%rax),%eax
+ 15f:	3c 20                	cmp    $0x20,%al
+ 161:	75 34                	jne    197 <main+0xbb>
+ 163:	48 8b 45 98          	mov    -0x68(%rbp),%rax
+ 167:	48 8d 78 01          	lea    0x1(%rax),%rdi
+ 16b:	48 8d 55 8c          	lea    -0x74(%rbp),%rdx
+ 16f:	48 8d 45 98          	lea    -0x68(%rbp),%rax
+ 173:	49 89 d0             	mov    %rdx,%r8
+ 176:	b9 ff ff ff 7f       	mov    $0x7fffffff,%ecx
+ 17b:	ba 01 00 00 00       	mov    $0x1,%edx
+ 180:	48 89 c6             	mov    %rax,%rsi
+ 183:	e8 c7 fe ff ff       	call   4f <parse_field>
+ 188:	85 c0                	test   %eax,%eax
+ 18a:	74 0b                	je     197 <main+0xbb>
+ 18c:	48 8b 45 98          	mov    -0x68(%rbp),%rax
+ 190:	0f b6 00             	movzbl (%rax),%eax
+ 193:	3c 0a                	cmp    $0xa,%al
+ 195:	74 2c                	je     1c3 <main+0xe7>
+ 197:	48 8b 05 00 00 00 00 	mov    0x0(%rip),%rax        # 19e <main+0xc2>	19a: R_X86_64_PC32	stderr-0x4
+ 19e:	48 8b 55 a0          	mov    -0x60(%rbp),%rdx
+ 1a2:	48 8d 0d 00 00 00 00 	lea    0x0(%rip),%rcx        # 1a9 <main+0xcd>	1a5: R_X86_64_PC32	.rodata-0x4
+ 1a9:	48 89 ce             	mov    %rcx,%rsi
+ 1ac:	48 89 c7             	mov    %rax,%rdi
+ 1af:	b8 00 00 00 00       	mov    $0x0,%eax
+ 1b4:	e8 00 00 00 00       	call   1b9 <main+0xdd>	1b5: R_X86_64_PLT32	fprintf-0x4
+ 1b9:	b8 02 00 00 00       	mov    $0x2,%eax
+ 1be:	e9 8f 00 00 00       	jmp    252 <main+0x176>
+ 1c3:	8b 75 8c             	mov    -0x74(%rbp),%esi
+ 1c6:	8b 45 88             	mov    -0x78(%rbp),%eax
+ 1c9:	48 8d 4d 94          	lea    -0x6c(%rbp),%rcx
+ 1cd:	48 8d 55 90          	lea    -0x70(%rbp),%rdx
+ 1d1:	89 c7                	mov    %eax,%edi
+ 1d3:	e8 28 fe ff ff       	call   0 <floor_div_mod>
+ 1d8:	8b 55 94             	mov    -0x6c(%rbp),%edx
+ 1db:	8b 45 90             	mov    -0x70(%rbp),%eax
+ 1de:	89 c6                	mov    %eax,%esi
+ 1e0:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 1e7 <main+0x10b>	1e3: R_X86_64_PC32	.rodata+0x1e
+ 1e7:	48 89 c7             	mov    %rax,%rdi
+ 1ea:	b8 00 00 00 00       	mov    $0x0,%eax
+ 1ef:	e8 00 00 00 00       	call   1f4 <main+0x118>	1f0: R_X86_64_PLT32	printf-0x4
+ 1f4:	85 c0                	test   %eax,%eax
+ 1f6:	79 07                	jns    1ff <main+0x123>
+ 1f8:	b8 03 00 00 00       	mov    $0x3,%eax
+ 1fd:	eb 53                	jmp    252 <main+0x176>
+ 1ff:	48 8b 15 00 00 00 00 	mov    0x0(%rip),%rdx        # 206 <main+0x12a>	202: R_X86_64_PC32	stdin-0x4
+ 206:	48 8d 45 b0          	lea    -0x50(%rbp),%rax
+ 20a:	be 40 00 00 00       	mov    $0x40,%esi
+ 20f:	48 89 c7             	mov    %rax,%rdi
+ 212:	e8 00 00 00 00       	call   217 <main+0x13b>	213: R_X86_64_PLT32	fgets-0x4
+ 217:	48 85 c0             	test   %rax,%rax
+ 21a:	0f 85 e4 fe ff ff    	jne    104 <main+0x28>
+ 220:	48 8b 05 00 00 00 00 	mov    0x0(%rip),%rax        # 227 <main+0x14b>	223: R_X86_64_PC32	stdin-0x4
+ 227:	48 89 c7             	mov    %rax,%rdi
+ 22a:	e8 00 00 00 00       	call   22f <main+0x153>	22b: R_X86_64_PLT32	ferror-0x4
+ 22f:	85 c0                	test   %eax,%eax
+ 231:	75 13                	jne    246 <main+0x16a>
+ 233:	48 8b 05 00 00 00 00 	mov    0x0(%rip),%rax        # 23a <main+0x15e>	236: R_X86_64_PC32	stdout-0x4
+ 23a:	48 89 c7             	mov    %rax,%rdi
+ 23d:	e8 00 00 00 00       	call   242 <main+0x166>	23e: R_X86_64_PLT32	fflush-0x4
+ 242:	85 c0                	test   %eax,%eax
+ 244:	74 07                	je     24d <main+0x171>
+ 246:	b8 03 00 00 00       	mov    $0x3,%eax
+ 24b:	eb 05                	jmp    252 <main+0x176>
+ 24d:	b8 00 00 00 00       	mov    $0x0,%eax
+ 252:	48 8b 55 f8          	mov    -0x8(%rbp),%rdx
+ 256:	64 48 2b 14 25 28 00 00 00 	sub    %fs:0x28,%rdx
+ 25f:	74 05                	je     266 <main+0x18a>
+ 261:	e8 00 00 00 00       	call   266 <main+0x18a>	262: R_X86_64_PLT32	__stack_chk_fail-0x4
+ 266:	c9                   	leave
+ 267:	c3                   	ret
