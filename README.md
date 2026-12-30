@@ -31,6 +31,12 @@ and compares and records what they report.
 - A read-only Emacs viewer for reports (`integrations/emacs/`)
 - An experiment on how well two AI models judge claims about C code (`experiments/`)
 
+## Test results
+
+[Quake III Arena in Common Lisp](QUAKE3-RESULTS.md): speed and correctness
+measurements of a rewrite compared with the original game. Results only, no game
+files and no code.
+
 ## Quick start
 
 You need SBCL and an installed Quicklisp tree that contains `shasht` and its
@@ -78,6 +84,8 @@ onların söylediklerini karşılaştırır ve kaydeder.
 
 Başlamak için [KULLANIM.md](KULLANIM.md) dosyasına bakın. SBCL ve içinde
 `shasht` bulunan bir Quicklisp kurulumu gerekir.
+
+Test sonuçları: [Quake III Arena, Common Lisp ile](QUAKE3-RESULTS.md#türkçe).
 
 **Sınırlar:** Tek bir x86-64 Linux makinesinde, SBCL 2.6.3 ile denendi. Kodun ve
 metnin çoğunu, proje sahibinin yönlendirmesiyle yapay zekâ modelleri (Claude ve
